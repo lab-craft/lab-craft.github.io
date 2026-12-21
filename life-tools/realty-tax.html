@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>부동산 중개보수·취득세 계산기 | 복비·생애최초 감면 | 라이프툴즈</title>
+  <meta name="description" content="매매·전세·월세 부동산 중개보수(복비) 상한과 2026년 주택 취득세(1주택·다주택·조정대상지역, 생애최초·출산양육 감면)를 한 번에 계산해 보세요. 무료 계산기.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="naver-site-verification" content="fb315ef83c0cab2cfabe09ef54b20303c41422eb" />
+  <link rel="canonical" href="https://lab-craft.github.io/life-tools/realty-tax.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="라이프툴즈">
+  <meta property="og:title" content="부동산 중개보수·취득세 계산기 | 복비·생애최초 감면 | 라이프툴즈">
+  <meta property="og:description" content="매매·전세·월세 중개보수 상한과 2026년 주택 취득세·생애최초·출산양육 감면을 한 번에 계산하세요.">
+  <meta property="og:url" content="https://lab-craft.github.io/life-tools/realty-tax.html">
+  <meta property="og:image" content="https://lab-craft.github.io/life-tools/assets/og-image.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="부동산 중개보수·취득세 계산기 | 라이프툴즈">
+  <meta name="twitter:description" content="매매·전세·월세 복비 상한과 2026년 주택 취득세·감면을 한 번에 계산하세요.">
+  <meta name="twitter:image" content="https://lab-craft.github.io/life-tools/assets/og-image.png">
+  <meta name="theme-color" content="#3182F6">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "부동산 중개보수 · 주택 취득세 계산기",
+    "url": "https://lab-craft.github.io/life-tools/realty-tax.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "ko-KR",
+    "description": "매매·전세·월세 중개보수 상한과 1주택·다주택·조정대상지역 취득세, 생애최초·출산양육 감면을 계산하는 무료 계산기.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "2026년 부동산 중개보수(복비) 상한은 얼마인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "주택 매매는 거래금액에 따라 0.6~0.7%(2억~9억 원 구간 0.4%)이고, 전세·월세는 0.3~0.6%예요. 요율과 한도액 안에서 중개의뢰인과 중개사가 협의해 정하며, 집주인과 세입자(매도인과 매수인)가 각각 부담합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "월세 중개보수의 거래금액은 어떻게 계산하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "보증금 + (월세 × 100)으로 계산해요. 이렇게 계산한 금액이 5천만 원 미만이면 보증금 + (월세 × 70)으로 다시 계산합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "2026년 주택 취득세율은 어떻게 되나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "1주택자는 취득가액 6억 원 이하 1%, 6억 초과 9억 이하 (취득가액 × 2 ÷ 3억 원 − 3)%, 9억 초과 3%예요. 조정대상지역 2주택은 8%, 조정대상지역 3주택 이상·비조정지역 3주택·4주택 이상은 8~12%로 중과되고, 지방교육세·농어촌특별세가 따로 붙습니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "생애최초 취득세 감면은 얼마나 받을 수 있나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "본인과 배우자가 주택을 소유한 적이 없고 12억 원 이하 주택을 매매로 취득하면 취득세를 200만 원까지 감면해요(소형 비아파트·인구감소지역 주택은 300만 원). 소득 요건은 없고 2028년 12월 31일 취득분까지 적용되며, 취득 후 3년 안에 팔거나 임대하면 감면액을 추징합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "생애최초 감면과 출산·양육 감면을 같이 받을 수 있나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "같은 주택이라면 두 감면을 합해서 받을 수 없어요. 감면세액이 큰 것 하나만 적용되기 때문에 보통 출산·양육 감면(최대 500만 원)이 적용됩니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "다주택자가 사는 집도 취득세가 8%인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "아니요. 새로 사는 집이 조정대상지역일 때만 2주택 8%·3주택 이상 12%로 중과돼요. 비조정지역의 2주택은 1~3% 기본세율이고, 비조정지역 3주택은 8%, 4주택 이상은 12%예요." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="라이프툴즈 홈">
+        <span class="brand-mark" aria-hidden="true">집</span>
+        <span class="brand-name">라이프툴즈</span>
+      </a>
+      <nav class="header-nav" aria-label="주요 메뉴">
+        <a href="index.html#calculators">전체 계산기</a>
+        <a href="https://lab-craft.github.io/money-tools/">머니툴즈</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container page">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <a href="index.html">홈</a><span>›</span><span>중개보수·취득세 계산기</span>
+    </nav>
+
+    <div class="ad-container" data-ad-position="top">
+      <!-- ADSENSE_SLOT_TOP -->
+    </div>
+
+    <header class="page-head">
+      <p class="eyebrow">2026년 12월 기준 · 매매·전세·월세</p>
+      <h1>부동산 중개보수 · 취득세 계산기</h1>
+      <p class="lead">매매·전세·월세 중개보수(복비) 상한을 확인하고, 매매라면 1주택·다주택·조정대상지역 취득세와 생애최초·출산양육 감면까지 한 번에 계산해 드려요.</p>
+      <p class="updated-note">2026년 12월 기준 · 공인중개사법 시행규칙 별표 1 · 지방세법·지방세특례제한법</p>
+    </header>
+
+    <form class="card" id="calc-form" novalidate>
+      <div class="field">
+        <span class="field-label" id="deal-label">거래 유형</span>
+        <div class="segmented" role="radiogroup" aria-labelledby="deal-label">
+          <label><input type="radio" name="dealType" value="sale" checked><span>매매</span></label>
+          <label><input type="radio" name="dealType" value="jeonse"><span>전세</span></label>
+          <label><input type="radio" name="dealType" value="monthly"><span>월세</span></label>
+        </div>
+      </div>
+
+      <div class="field" id="price-field">
+        <label for="price"><span id="price-label-text">매매가</span></label>
+        <div class="input-wrap">
+          <input type="text" id="price" value="60,000" inputmode="numeric" data-comma="true" autocomplete="off">
+          <span class="unit">만원</span>
+        </div>
+        <p class="field-hint" id="price-hint">예: 6억 원이면 <strong>60,000</strong>을 입력하세요. 취득세와 중개보수가 함께 계산돼요.</p>
+      </div>
+
+      <div id="monthly-fields" hidden>
+        <div class="field-row">
+          <div class="field">
+            <label for="deposit">월세 보증금</label>
+            <div class="input-wrap">
+              <input type="text" id="deposit" value="10,000" inputmode="numeric" data-comma="true" autocomplete="off">
+              <span class="unit">만원</span>
+            </div>
+          </div>
+          <div class="field">
+            <label for="monthlyRent">월세</label>
+            <div class="input-wrap">
+              <input type="text" id="monthlyRent" value="50" inputmode="decimal" autocomplete="off">
+              <span class="unit">만원</span>
+            </div>
+          </div>
+        </div>
+        <p class="field-hint" style="margin:-8px 0 16px">거래금액 = 보증금 + (월세 × 100). 계산 결과가 5천만 원 미만이면 보증금 + (월세 × 70)으로 다시 계산해요.</p>
+      </div>
+
+      <div id="sale-fields">
+        <div class="field-row">
+          <div class="field">
+            <label for="householdCount">취득 후 세대 주택 수</label>
+            <div class="input-wrap">
+              <select id="householdCount">
+                <option value="1" selected>1주택</option>
+                <option value="2">2주택</option>
+                <option value="3">3주택</option>
+                <option value="4">4주택 이상</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="reduction">취득세 감면</label>
+            <div class="input-wrap">
+              <select id="reduction">
+                <option value="none" selected>선택 안 함</option>
+                <option value="first200">생애최초 200만 원</option>
+                <option value="first300">생애최초 300만 원 (소형·인구감소)</option>
+                <option value="birth500">출산·양육 500만 원</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label" id="region-label">새로 사는 집의 지역</span>
+          <div class="segmented" role="radiogroup" aria-labelledby="region-label">
+            <label><input type="radio" name="region" value="nonreg" checked><span>비조정지역</span></label>
+            <label><input type="radio" name="region" value="regulated"><span>조정대상지역</span></label>
+          </div>
+          <p class="field-hint">조정대상지역은 서울 전역과 경기 15곳(과천·광명·성남·수원 일부·안양 동안·용인 수지·기흥·화성 동탄·구리 등)이에요. 계약 전 국토교통부 공고를 확인하세요.</p>
+        </div>
+
+        <div class="field">
+          <label class="toggle" for="areaOver85">
+            <span class="toggle-text">
+              <strong>전용면적 85㎡ 초과</strong>
+              <small>초과하면 농어촌특별세 0.2%(중과 0.6~1.0%)가 붙어요</small>
+            </span>
+            <input type="checkbox" id="areaOver85">
+            <span class="switch" aria-hidden="true"></span>
+          </label>
+        </div>
+      </div>
+
+      <div class="field" style="margin-top:16px">
+        <label class="toggle" for="vatIncluded">
+          <span class="toggle-text">
+            <strong>중개보수 부가세 10% 포함 표시</strong>
+            <small>중개사무소가 일반과세자일 때 부가세가 붙어요</small>
+          </span>
+          <input type="checkbox" id="vatIncluded" checked>
+          <span class="switch" aria-hidden="true"></span>
+        </label>
+      </div>
+    </form>
+
+    <section class="result-card result-card--accent" id="result" aria-live="polite">
+      <p class="result-label">중개보수 상한 — 한쪽(매도인·매수인 또는 집주인·세입자) 부담</p>
+      <p class="result-value"><span id="out-broker-main">0원</span></p>
+      <p class="result-sub" id="out-broker-sub">거래금액을 입력해 주세요.</p>
+      <div class="result-badges">
+        <span class="badge badge--blue" id="out-broker-kind">매매</span>
+        <span class="badge" id="out-broker-badge">상한요율 0.4%</span>
+        <span class="badge" id="out-broker-cap-note">한도액 없음</span>
+      </div>
+    </section>
+
+    <section class="card section" aria-labelledby="broker-detail-title">
+      <h2 class="section-title mt-0" id="broker-detail-title">중개보수 계산 내역</h2>
+      <div class="table-wrap">
+        <table class="data data--plain data--kv">
+          <thead>
+            <tr><th scope="col">항목</th><th scope="col" class="num">금액</th></tr>
+          </thead>
+          <tbody id="broker-breakdown"></tbody>
+        </table>
+      </div>
+      <div class="stat-grid" style="margin-top:14px">
+        <div class="stat-box">
+          <p class="stat-label">중개보수 거래금액</p>
+          <p class="stat-value" id="out-broker-trade">0원</p>
+        </div>
+        <div class="stat-box">
+          <p class="stat-label">상한요율</p>
+          <p class="stat-value" id="out-broker-rate">0%</p>
+        </div>
+        <div class="stat-box">
+          <p class="stat-label">양쪽 합계 (부가세 포함)</p>
+          <p class="stat-value" id="out-broker-both">0원</p>
+        </div>
+      </div>
+      <p class="table-note" style="margin-top:10px">상한 <strong id="out-broker-fee">0원</strong> + 부가세 <strong id="out-broker-vat">0원</strong> = 한쪽 부담 <strong id="out-broker-total">0원</strong></p>
+      <p class="table-note">※ 부동산 중개보수는 중개의뢰인 쌍방으로부터 각각 받되, 위 상한 안에서 중개의뢰인과 개업공인중개사가 협의해 정해요(공인중개사법 시행규칙 제20조·별표 1). 시·도 조례의 요율 한도도 함께 확인하세요.</p>
+    </section>
+
+    <section class="card section" id="tax-section" aria-labelledby="tax-title">
+      <h2 class="section-title mt-0" id="tax-title">주택 취득세 (매매)</h2>
+      <p class="result-label">총 납부 세액 (취득세 + 지방교육세 + 농어촌특별세)</p>
+      <p class="result-value"><span id="out-tax-main">0원</span></p>
+      <p class="result-sub"><span id="out-tax-rate-kind">1주택 기본세율</span> <span id="out-tax-rate">1%</span> · 감면 전 <span id="out-tax-before">0원</span> · 감면 <span id="out-tax-reduction">0원</span></p>
+      <div class="result-badges">
+        <span class="badge badge--blue" id="out-tax-badge">취득세율 1%</span>
+        <span class="badge">취득세 <span id="out-tax-acq">0원</span></span>
+        <span class="badge">지방교육세 <span id="out-tax-edu">0원</span></span>
+        <span class="badge">농어촌특별세 <span id="out-tax-rural">0원</span></span>
+      </div>
+      <p class="table-note" id="out-tax-note" style="margin-top:12px"></p>
+
+      <div class="table-wrap" style="margin-top:14px">
+        <table class="data data--plain data--kv">
+          <thead>
+            <tr><th scope="col">항목</th><th scope="col" class="num">금액</th></tr>
+          </thead>
+          <tbody id="tax-breakdown"></tbody>
+        </table>
+      </div>
+      <p class="table-note">※ 취득세는 부동산 취득일부터 60일 안에 신고·납부해요. 지방세 감면은 신청해야 받을 수 있고, 감면 후 3년 안에 매각·증여하거나 임대 등 다른 용도로 쓰면 감면액을 추징해요.</p>
+    </section>
+
+    <div data-cpa-slot="realty-tax">
+      <!-- CPA_CTA_SLOT -->
+    </div>
+
+    <section class="section" aria-labelledby="basis-title">
+      <h2 class="section-title" id="basis-title">2026년 요율·세율 한눈에 보기</h2>
+      <h3 class="field-label" style="margin-top:14px">주택 중개보수 상한요율 (공인중개사법 시행규칙 별표 1)</h3>
+      <div class="table-wrap">
+        <table class="data data--plain data--rates">
+          <thead>
+            <tr><th scope="col">거래금액</th><th scope="col" class="num">매매·교환</th><th scope="col" class="num">임대차</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>5천만 미만</td><td class="num">0.6% (한도 25만)</td><td class="num">0.5% (한도 20만)</td></tr>
+            <tr><td>5천만~2억</td><td class="num">0.5% (한도 80만)</td><td class="num">5천~1억 0.4% (30만)</td></tr>
+            <tr><td>2억~9억</td><td class="num">0.4%</td><td class="num">1억~6억 0.3%</td></tr>
+            <tr><td>9억~12억</td><td class="num">0.5%</td><td class="num">6억~12억 0.4%</td></tr>
+            <tr><td>12억~15억</td><td class="num">0.6%</td><td class="num">0.5%</td></tr>
+            <tr><td>15억 이상</td><td class="num">0.7%</td><td class="num">0.6%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="field-label" style="margin-top:20px">주택 취득세율 (지방세법 제11조·제13조의2)</h3>
+      <div class="table-wrap">
+        <table class="data data--plain data--rates">
+          <thead>
+            <tr><th scope="col">상황</th><th scope="col" class="num">취득세</th><th scope="col" class="num">지방교육세</th><th scope="col" class="num">농특세</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1주택 6억↓</td><td class="num">1%</td><td class="num">0.1%</td><td class="num">0.2%</td></tr>
+            <tr><td>1주택 6~9억</td><td class="num">1~3% 누진</td><td class="num">세율의 10%</td><td class="num">0.2%</td></tr>
+            <tr><td>1주택 9억↑</td><td class="num">3%</td><td class="num">0.3%</td><td class="num">0.2%</td></tr>
+            <tr><td>2주택 (조정)</td><td class="num">8%</td><td class="num">0.4%</td><td class="num">0.6%</td></tr>
+            <tr><td>2주택 (비조정)</td><td class="num">1~3%</td><td class="num">세율의 10%</td><td class="num">0.2%</td></tr>
+            <tr><td>3주택 (비조정)</td><td class="num">8%</td><td class="num">0.4%</td><td class="num">0.6%</td></tr>
+            <tr><td>조정 3주택·4주택↑</td><td class="num">12%</td><td class="num">0.4%</td><td class="num">1.0%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">※ 6억~9억 원 구간 세율 = (취득가액 × 2 ÷ 3억 원 − 3)%. 예: 7억 원 1.6667%, 8억 원 2.3333%. 생애최초 감면은 12억 원 이하 1주택에 200만 원(전용 60㎡ 이하 소형 비아파트·인구감소지역 주택은 300만 원)이고, 출산·양육 감면은 12억 원 이하 1가구 1주택에 500만 원이에요. 두 감면은 중복 적용되지 않아요.</p>
+    </section>
+
+    <section class="section faq" aria-labelledby="faq-title">
+      <h2 class="section-title" id="faq-title">자주 묻는 질문</h2>
+      <details>
+        <summary>2026년 부동산 중개보수(복비) 상한은 얼마인가요?</summary>
+        <div class="faq-a"><p>주택 매매는 거래금액에 따라 0.6~0.7%(2억~9억 원 구간 0.4%)이고, 전세·월세는 0.3~0.6%예요. 요율과 한도액 안에서 중개의뢰인과 중개사가 협의해 정하며, 집주인과 세입자(매도인과 매수인)가 각각 부담합니다.</p></div>
+      </details>
+      <details>
+        <summary>월세 중개보수의 거래금액은 어떻게 계산하나요?</summary>
+        <div class="faq-a"><p>보증금 + (월세 × 100)으로 계산해요. 이렇게 계산한 금액이 5천만 원 미만이면 보증금 + (월세 × 70)으로 다시 계산합니다.</p></div>
+      </details>
+      <details>
+        <summary>2026년 주택 취득세율은 어떻게 되나요?</summary>
+        <div class="faq-a"><p>1주택자는 취득가액 6억 원 이하 1%, 6억 초과 9억 이하 (취득가액 × 2 ÷ 3억 원 − 3)%, 9억 초과 3%예요. 조정대상지역 2주택은 8%, 조정대상지역 3주택 이상·비조정지역 3주택·4주택 이상은 8~12%로 중과되고, 지방교육세·농어촌특별세가 따로 붙습니다.</p></div>
+      </details>
+      <details>
+        <summary>생애최초 취득세 감면은 얼마나 받을 수 있나요?</summary>
+        <div class="faq-a"><p>본인과 배우자가 주택을 소유한 적이 없고 12억 원 이하 주택을 매매로 취득하면 취득세를 200만 원까지 감면해요(소형 비아파트·인구감소지역 주택은 300만 원). 소득 요건은 없고 2028년 12월 31일 취득분까지 적용되며, 취득 후 3년 안에 팔거나 임대하면 감면액을 추징합니다.</p></div>
+      </details>
+      <details>
+        <summary>생애최초 감면과 출산·양육 감면을 같이 받을 수 있나요?</summary>
+        <div class="faq-a"><p>같은 주택이라면 두 감면을 합해서 받을 수 없어요. 감면세액이 큰 것 하나만 적용되기 때문에 보통 출산·양육 감면(최대 500만 원)이 적용됩니다.</p></div>
+      </details>
+      <details>
+        <summary>다주택자가 사는 집도 취득세가 8%인가요?</summary>
+        <div class="faq-a"><p>아니요. 새로 사는 집이 조정대상지역일 때만 2주택 8%·3주택 이상 12%로 중과돼요. 비조정지역의 2주택은 1~3% 기본세율이고, 비조정지역 3주택은 8%, 4주택 이상은 12%예요.</p></div>
+      </details>
+    </section>
+
+    <nav class="related" aria-labelledby="related-title">
+      <h2 class="section-title mt-0" id="related-title">다른 계산기도 써 보세요</h2>
+      <div class="related-list">
+        <a href="rent.html">전월세 전환율 계산기 <span class="r-arrow">→</span></a>
+        <a href="dsr.html">DSR 주담대 한도 <span class="r-arrow">→</span></a>
+        <a href="newborn-loan.html">신생아 특례대출 <span class="r-arrow">→</span></a>
+        <a href="child-benefit.html">부모급여·아동수당 <span class="r-arrow">→</span></a>
+        <a href="parental-leave.html">육아휴직 급여 <span class="r-arrow">→</span></a>
+        <a href="https://lab-craft.github.io/money-tools/">머니툴즈 계산기 6종 <span class="r-arrow">→</span></a>
+      </div>
+    </nav>
+
+    <div class="ad-container" data-ad-position="bottom">
+      <!-- ADSENSE_SLOT_BOTTOM -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-brand">라이프툴즈 · 부동산·출산·육아 무료 계산기</p>
+      <p>이 사이트의 계산 결과는 입력값을 바탕으로 한 참고용 추정치이며, 실제 금액·세금·대출 한도는 기관의 고시와 개인 상황에 따라 달라질 수 있습니다. 법률·세무·투자 자문이 아닙니다.</p>
+      <nav class="footer-links" aria-label="계산기 바로가기">
+        <a href="rent.html">전월세 전환율</a>
+        <a href="realty-tax.html">중개보수·취득세</a>
+        <a href="dsr.html">DSR 한도</a>
+        <a href="newborn-loan.html">신생아 특례대출</a>
+        <a href="child-benefit.html">부모급여·아동수당</a>
+        <a href="parental-leave.html">육아휴직 급여</a>
+        <a href="https://lab-craft.github.io/money-tools/">머니툴즈 (생활·금융)</a>
+      </nav>
+      <p class="footer-copy">© 2026 라이프툴즈. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="assets/calc-core.js"></script>
+  <script src="assets/common.js"></script>
+  <script src="assets/pages/realty-tax.js"></script>
+</body>
+</html>

@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>전월세 전환율 계산기 | 적정 월세·전세대출 이자 비교 | 라이프툴즈</title>
+  <meta name="description" content="전세보증금과 월세를 넣으면 전월세 전환율이 법정 상한(2026년 11월 기준 5.25%)을 넘는지 확인하고, 적정 월세와 전세자금대출 이자 손익을 비교해 드려요. 무료 계산기.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="naver-site-verification" content="fb315ef83c0cab2cfabe09ef54b20303c41422eb" />
+  <link rel="canonical" href="https://lab-craft.github.io/life-tools/rent.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="라이프툴즈">
+  <meta property="og:title" content="전월세 전환율 계산기 | 적정 월세·전세대출 이자 비교 | 라이프툴즈">
+  <meta property="og:description" content="전월세 전환율이 법정 상한 5.25%를 넘는지, 적정 월세는 얼마인지, 전세대출 이자와 월세 중 어느 쪽이 유리한지 바로 계산하세요.">
+  <meta property="og:url" content="https://lab-craft.github.io/life-tools/rent.html">
+  <meta property="og:image" content="https://lab-craft.github.io/life-tools/assets/og-image.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="전월세 전환율 계산기 | 적정 월세·전세대출 이자 비교 | 라이프툴즈">
+  <meta name="twitter:description" content="전월세 전환율 법정 상한 확인부터 적정 월세·전세대출 이자 손익 비교까지 무료로 계산해 보세요.">
+  <meta name="twitter:image" content="https://lab-craft.github.io/life-tools/assets/og-image.png">
+  <meta name="theme-color" content="#3182F6">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "전월세 전환율 · 적정 월세 · 전세대출 손익 계산기",
+    "url": "https://lab-craft.github.io/life-tools/rent.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "ko-KR",
+    "description": "전월세 전환율이 법정 상한을 넘는지 확인하고 적정 월세와 전세자금대출 이자 손익을 비교하는 무료 계산기.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "전월세 전환율은 어떻게 계산하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "전월세 전환율(%) = (월세 × 12) ÷ (전세보증금 − 월세보증금) × 100이에요. 보증금 전체가 아니라 월세로 바꾸는 금액(전세보증금과 월세보증금의 차액)에만 월세를 비교합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "2026년 법정 전월세 전환율 상한은 얼마인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "주택임대차보호법상 연 10%와 한국은행 기준금리 + 연 2%p 중 낮은 비율이 상한이에요. 2026년 11월 26일 기준금리가 3.25%로 오르면서 상한은 연 5.25%로 올랐습니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "새 계약을 맺을 때도 전환율 상한이 적용되나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "아니요. 전환율 상한은 계약 기간 중이거나 갱신하면서 보증금의 전부 또는 일부를 월세로 바꿀 때 적용돼요. 새 임차인과 처음 맺는 신규 계약의 월세는 당사자가 자유롭게 정합니다. 반대로 월세를 줄이고 보증금을 올리는 방향에는 상한이 없어요." }
+      },
+      {
+        "@type": "Question",
+        "name": "전세대출 이자와 월세는 어떻게 비교하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "전세대출 연 이자(대출금액 × 금리)와 월세 연 부담(월세 × 12)을 비교해요. 보증금 차액을 모두 대출받는다고 가정하면 월세 부담률(월세×12 ÷ 대출금액)이 전세대출 금리보다 높을 때 전세대출이 유리합니다. 다만 전세대출은 원금 상환과 보증료가 있다는 점도 함께 봐야 해요." }
+      },
+      {
+        "@type": "Question",
+        "name": "법정 상한을 넘는 월세를 내고 있다면 어떻게 하나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "계약 중이나 갱신 시 보증금을 월세로 전환하면서 법정 상한을 넘긴 부분은 초과분을 돌려달라고 청구할 수 있어요(주택임대차보호법 제10조의2). 계약서와 월세 납부 내역을 챙기고 관할 지자체나 주택임대차 상담센터에 확인해 보세요." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="라이프툴즈 홈">
+        <span class="brand-mark" aria-hidden="true">집</span>
+        <span class="brand-name">라이프툴즈</span>
+      </a>
+      <nav class="header-nav" aria-label="주요 메뉴">
+        <a href="index.html#calculators">전체 계산기</a>
+        <a href="https://lab-craft.github.io/money-tools/">머니툴즈</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container page">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <a href="index.html">홈</a><span>›</span><span>전월세 전환율 계산기</span>
+    </nav>
+
+    <div class="ad-container" data-ad-position="top">
+      <!-- ADSENSE_SLOT_TOP -->
+    </div>
+
+    <header class="page-head">
+      <p class="eyebrow">2026년 12월 기준 · 법정 상한 5.25%</p>
+      <h1>전월세 전환율 · 적정 월세 계산기</h1>
+      <p class="lead">전세보증금과 월세를 넣으면 내 계약의 전월세 전환율이 법정 상한을 넘는지, 적정 월세는 얼마인지, 전세대출 이자와 월세 중 어느 쪽이 유리한지 바로 알려드려요.</p>
+      <p class="updated-note">2026년 12월 기준 · 한국은행 기준금리 3.25%(2026.11.26) + 2%p = 법정 전환율 상한 5.25%</p>
+    </header>
+
+    <form class="card" id="calc-form" novalidate>
+      <div class="field-row">
+        <div class="field">
+          <label for="jeonseDeposit">전세보증금</label>
+          <div class="input-wrap">
+            <input type="text" id="jeonseDeposit" value="40,000" inputmode="numeric" data-comma="true" autocomplete="off">
+            <span class="unit">만원</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="monthlyDeposit">월세보증금</label>
+          <div class="input-wrap">
+            <input type="text" id="monthlyDeposit" value="10,000" inputmode="numeric" data-comma="true" autocomplete="off">
+            <span class="unit">만원</span>
+          </div>
+        </div>
+      </div>
+      <p class="field-hint" style="margin:-8px 0 16px">전세 4억 원을 보증금 1억 원 + 월세로 바꾸는 경우라면 전세보증금 <strong>40,000</strong>, 월세보증금 <strong>10,000</strong>이에요.</p>
+
+      <div class="field">
+        <label for="monthlyRent">월세</label>
+        <div class="input-wrap">
+          <input type="text" id="monthlyRent" value="120" inputmode="decimal" autocomplete="off">
+          <span class="unit">만원</span>
+        </div>
+        <p class="field-hint">월세 120만 원이면 <strong>120</strong>을 입력하세요.</p>
+      </div>
+
+      <details class="advanced" open>
+        <summary>전세자금대출 조건 (손익 비교)</summary>
+        <div class="advanced-body">
+          <div class="field-row">
+            <div class="field">
+              <label for="loanAmount">전세대출 금액</label>
+              <div class="input-wrap">
+                <input type="text" id="loanAmount" value="30,000" inputmode="numeric" data-comma="true" autocomplete="off">
+                <span class="unit">만원</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="loanRate">전세대출 금리</label>
+              <div class="input-wrap">
+                <input type="text" id="loanRate" value="4.63" inputmode="decimal" autocomplete="off">
+                <span class="unit">%</span>
+              </div>
+            </div>
+          </div>
+          <p class="field-hint">기본값 4.63%는 2026년 10월 예금은행 전세자금대출 가중평균 금리예요. 보증금 차액(3억 원)을 모두 대출받는다고 가정했어요.</p>
+        </div>
+      </details>
+    </form>
+
+    <section class="result-card result-card--accent" id="result" aria-live="polite">
+      <p class="result-label">내 계약의 전월세 전환율</p>
+      <p class="result-value"><span id="out-rate">0%</span></p>
+      <p class="result-sub" id="out-verdict">전세보증금과 월세를 입력해 주세요.</p>
+      <div class="result-badges">
+        <span class="badge badge--blue" id="out-rate-badge">법정 상한 이내</span>
+        <span class="badge">법정 상한 <span id="out-cap">5.25%</span></span>
+        <span class="badge">기준금리 <span id="out-base-rate">3.25%</span></span>
+        <span class="badge">전환 대상 보증금 <span id="out-deposit-diff">3억원</span></span>
+      </div>
+    </section>
+
+    <section class="card section" aria-labelledby="fair-title">
+      <h2 class="section-title mt-0" id="fair-title">법정 상한 기준 적정 월세</h2>
+      <div class="table-wrap">
+        <table class="data data--plain data--kv">
+          <thead>
+            <tr><th scope="col">항목</th><th scope="col" class="num">금액</th></tr>
+          </thead>
+          <tbody id="rent-breakdown"></tbody>
+        </table>
+      </div>
+      <div class="stat-grid" style="margin-top:14px">
+        <div class="stat-box">
+          <p class="stat-label">법정 상한 기준 적정 월세</p>
+          <p class="stat-value" id="out-fair-monthly">0원</p>
+        </div>
+        <div class="stat-box">
+          <p class="stat-label">내 월세와 차이</p>
+          <p class="stat-value" id="out-gap">0원</p>
+        </div>
+        <div class="stat-box">
+          <p class="stat-label">상한 초과분</p>
+          <p class="stat-value" id="out-excess">없음</p>
+        </div>
+      </div>
+      <div class="summary-box" style="margin-top:14px">
+        <h3>상한 기준 월세는 이렇게 구해요</h3>
+        <ul>
+          <li><strong>전환 대상 보증금</strong> = 전세보증금 − 월세보증금</li>
+          <li><strong>적정 월세(상한)</strong> = 전환 대상 보증금 × 법정 전환율(5.25%) ÷ 12</li>
+          <li><strong>내 계약 전환율</strong> = 월세 × 12 ÷ 전환 대상 보증금 × 100</li>
+        </ul>
+        <p>법정 상한을 넘는 월세를 내고 있다면 초과분은 반환을 청구할 수 있어요. 다만 상한은 계약 중이거나 갱신하면서 보증금을 월세로 바꿀 때 적용되고, 새 계약에는 적용되지 않아요.</p>
+      </div>
+    </section>
+
+    <section class="card section" aria-labelledby="loan-title">
+      <h2 class="section-title mt-0" id="loan-title">전세대출 이자 vs 월세, 어느 쪽이 유리할까요?</h2>
+      <p class="section-desc">대출금액과 금리를 내 조건으로 바꾸면 두 선택의 연간 부담을 나란히 비교해 드려요.</p>
+      <div class="compare-list" id="rent-compare"></div>
+      <p class="result-sub" id="out-annual-diff" style="margin-top:14px"></p>
+      <p class="result-sub" id="out-cheaper-verdict"></p>
+      <div class="breakdown" style="margin-top:12px">
+        <ul style="list-style:none;padding:0;margin:0">
+          <li style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)"><span>전세대출 월 이자</span><b id="out-loan-month" style="font-variant-numeric:tabular-nums">0원</b></li>
+          <li style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)"><span>전세대출 연 이자</span><b id="out-loan-year" style="font-variant-numeric:tabular-nums">0원</b></li>
+          <li style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)"><span>월세 월 부담</span><b id="out-rent-month" style="font-variant-numeric:tabular-nums">0원</b></li>
+          <li style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)"><span>월세 연 부담</span><b id="out-rent-year" style="font-variant-numeric:tabular-nums">0원</b></li>
+          <li style="display:flex;justify-content:space-between;padding:10px 0"><span>월세 부담률 (대출금 대비) vs 전세대출 금리</span><b><span id="out-burden-rate">0%</span> vs <span id="out-loan-rate">0%</span></b></li>
+        </ul>
+      </div>
+      <div class="notice">
+        <span class="notice-icon">!</span>
+        <span><strong>이 비교는 이자와 월세만 봐요.</strong> 전세대출에는 보증료(연 0.06~0.21% 등)와 만기 시 원금 상환 부담이 있고, 월세보증금은 돌려받지 못할 위험(깡통전세 등)이 적어요. 실제 선택 전에는 보증보험 가입 가능 여부와 등기부등본도 함께 확인하세요.</span>
+      </div>
+    </section>
+
+    <div data-cpa-slot="rent">
+      <!-- CPA_CTA_SLOT -->
+    </div>
+
+    <section class="section" aria-labelledby="basis-title">
+      <h2 class="section-title" id="basis-title">2026년 전월세 전환율 기준</h2>
+      <div class="table-wrap">
+        <table class="data data--plain data--kv">
+          <thead>
+            <tr><th scope="col">구분</th><th scope="col">기준</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>한국은행 기준금리</td><td>연 3.25% (2026.11.26 기준)</td></tr>
+            <tr><td>시행령 가산 이율</td><td>연 2%p (주택임대차보호법 시행령 제9조)</td></tr>
+            <tr><td>법정 전환율 상한</td><td>min(연 10%, 기준금리 + 2%p) = 연 5.25%</td></tr>
+            <tr><td>월세 상한</td><td>월세로 전환되는 보증금 × 5.25% ÷ 12</td></tr>
+            <tr><td>적용 범위</td><td>계약 중·갱신 시 보증금을 월세로 전환하는 경우 (신규 계약·월세→보증금 전환은 상한 없음)</td></tr>
+            <tr><td>전세자금대출 금리 참고</td><td>2026년 10월 예금은행 가중평균 연 4.63% · 버팀목 2.5~3.5% · 신생아 특례 버팀목 1.3~4.3%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">※ 한국은행 기준금리가 바뀌면 전환율 상한도 바뀐 날부터 바로 달라져요. 시장에서 실제 거래되는 평균 전환율(한국부동산원 통계)은 이 법정 상한과 다른 숫자일 수 있어요.</p>
+    </section>
+
+    <section class="section faq" aria-labelledby="faq-title">
+      <h2 class="section-title" id="faq-title">자주 묻는 질문</h2>
+      <details>
+        <summary>전월세 전환율은 어떻게 계산하나요?</summary>
+        <div class="faq-a"><p>전월세 전환율(%) = (월세 × 12) ÷ (전세보증금 − 월세보증금) × 100이에요. 보증금 전체가 아니라 월세로 바꾸는 금액(전세보증금과 월세보증금의 차액)에만 월세를 비교합니다.</p></div>
+      </details>
+      <details>
+        <summary>2026년 법정 전월세 전환율 상한은 얼마인가요?</summary>
+        <div class="faq-a"><p>주택임대차보호법상 연 10%와 한국은행 기준금리 + 연 2%p 중 낮은 비율이 상한이에요. 2026년 11월 26일 기준금리가 3.25%로 오르면서 상한은 연 5.25%로 올랐습니다.</p></div>
+      </details>
+      <details>
+        <summary>새 계약을 맺을 때도 전환율 상한이 적용되나요?</summary>
+        <div class="faq-a"><p>아니요. 전환율 상한은 계약 기간 중이거나 갱신하면서 보증금의 전부 또는 일부를 월세로 바꿀 때 적용돼요. 새 임차인과 처음 맺는 신규 계약의 월세는 당사자가 자유롭게 정합니다. 반대로 월세를 줄이고 보증금을 올리는 방향에는 상한이 없어요.</p></div>
+      </details>
+      <details>
+        <summary>전세대출 이자와 월세는 어떻게 비교하나요?</summary>
+        <div class="faq-a"><p>전세대출 연 이자(대출금액 × 금리)와 월세 연 부담(월세 × 12)을 비교해요. 보증금 차액을 모두 대출받는다고 가정하면 월세 부담률(월세×12 ÷ 대출금액)이 전세대출 금리보다 높을 때 전세대출이 유리합니다. 다만 전세대출은 원금 상환과 보증료가 있다는 점도 함께 봐야 해요.</p></div>
+      </details>
+      <details>
+        <summary>법정 상한을 넘는 월세를 내고 있다면 어떻게 하나요?</summary>
+        <div class="faq-a"><p>계약 중이나 갱신 시 보증금을 월세로 전환하면서 법정 상한을 넘긴 부분은 초과분을 돌려달라고 청구할 수 있어요(주택임대차보호법 제10조의2). 계약서와 월세 납부 내역을 챙기고 관할 지자체나 주택임대차 상담센터에 확인해 보세요.</p></div>
+      </details>
+    </section>
+
+    <nav class="related" aria-labelledby="related-title">
+      <h2 class="section-title mt-0" id="related-title">다른 계산기도 써 보세요</h2>
+      <div class="related-list">
+        <a href="realty-tax.html">중개보수·취득세 계산기 <span class="r-arrow">→</span></a>
+        <a href="dsr.html">DSR 주담대 한도 <span class="r-arrow">→</span></a>
+        <a href="newborn-loan.html">신생아 특례대출 <span class="r-arrow">→</span></a>
+        <a href="child-benefit.html">부모급여·아동수당 <span class="r-arrow">→</span></a>
+        <a href="parental-leave.html">육아휴직 급여 <span class="r-arrow">→</span></a>
+        <a href="https://lab-craft.github.io/money-tools/">머니툴즈 계산기 6종 <span class="r-arrow">→</span></a>
+      </div>
+    </nav>
+
+    <div class="ad-container" data-ad-position="bottom">
+      <!-- ADSENSE_SLOT_BOTTOM -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-brand">라이프툴즈 · 부동산·출산·육아 무료 계산기</p>
+      <p>이 사이트의 계산 결과는 입력값을 바탕으로 한 참고용 추정치이며, 실제 금액·세금·대출 한도는 기관의 고시와 개인 상황에 따라 달라질 수 있습니다. 법률·세무·투자 자문이 아닙니다.</p>
+      <nav class="footer-links" aria-label="계산기 바로가기">
+        <a href="rent.html">전월세 전환율</a>
+        <a href="realty-tax.html">중개보수·취득세</a>
+        <a href="dsr.html">DSR 한도</a>
+        <a href="newborn-loan.html">신생아 특례대출</a>
+        <a href="child-benefit.html">부모급여·아동수당</a>
+        <a href="parental-leave.html">육아휴직 급여</a>
+        <a href="https://lab-craft.github.io/money-tools/">머니툴즈 (생활·금융)</a>
+      </nav>
+      <p class="footer-copy">© 2026 라이프툴즈. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="assets/calc-core.js"></script>
+  <script src="assets/common.js"></script>
+  <script src="assets/pages/rent.js"></script>
+</body>
+</html>

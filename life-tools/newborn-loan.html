@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>신생아 특례대출 계산기 | 디딤돌·버팀목 금리·한도 | 라이프툴즈</title>
+  <meta name="description" content="부부합산 소득·순자산·주택가를 넣으면 2026년 신생아 특례 디딤돌(최대 4억 원)·버팀목(최대 2.4억 원) 자격과 소득 구간별 특례금리, 예상 한도와 월 상환액을 계산해 드려요. 무료 계산기.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="naver-site-verification" content="fb315ef83c0cab2cfabe09ef54b20303c41422eb" />
+  <link rel="canonical" href="https://lab-craft.github.io/life-tools/newborn-loan.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="라이프툴즈">
+  <meta property="og:title" content="신생아 특례대출 계산기 | 디딤돌·버팀목 금리·한도 | 라이프툴즈">
+  <meta property="og:description" content="2026년 신생아 특례대출 자격·특례금리·예상 한도와 월 상환액을 무료로 계산하세요.">
+  <meta property="og:url" content="https://lab-craft.github.io/life-tools/newborn-loan.html">
+  <meta property="og:image" content="https://lab-craft.github.io/life-tools/assets/og-image.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="신생아 특례대출 계산기 | 라이프툴즈">
+  <meta name="twitter:description" content="디딤돌·버팀목 자격과 소득 구간별 특례금리, 예상 한도를 계산하세요.">
+  <meta name="twitter:image" content="https://lab-craft.github.io/life-tools/assets/og-image.png">
+  <meta name="theme-color" content="#3182F6">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "신생아 특례대출 자격·금리·한도 계산기",
+    "url": "https://lab-craft.github.io/life-tools/newborn-loan.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "ko-KR",
+    "description": "신생아 특례 디딤돌·버팀목대출의 자격, 소득 구간별 특례금리, 예상 한도와 월 상환액을 계산하는 무료 계산기.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "신생아 특례대출은 누가 받을 수 있나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "대출 접수일 기준 2년 안에 출산·입양한 무주택 세대주가 대상이에요(2023년 1월 1일 이후 출생아부터). 부부합산 연소득 1억 3,000만 원 이하(맞벌이 2억 원 이하, 부부 각 1.3억 원 이하), 순자산은 디딤돌 5억 1,100만 원·버팀목 3억 4,500만 원 이하여야 해요." }
+      },
+      {
+        "@type": "Question",
+        "name": "2026년 신생아 특례대출 금리는 얼마인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "2026년 11월 26일 고시 기준으로 디딤돌은 연 1.80~4.50%, 버팀목은 연 1.30~4.30%예요. 부부합산 소득 구간과 대출기간(디딤돌) 또는 임차보증금(버팀목)에 따라 정해지고, 지방 소재 주택은 0.2%p 낮아져요." }
+      },
+      {
+        "@type": "Question",
+        "name": "디딤돌과 버팀목 한도는 각각 얼마인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "2025년 6월 27일 이후 계약 기준으로 디딤돌(구입)은 최대 4억 원(LTV 70%·생애최초 80%, DTI 60%), 버팀목(전세)은 최대 2억 4,000만 원(임차보증금의 80% 이내)이에요. 이전 계약은 디딤돌 5억 원·버팀목 3억 원이 적용됩니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "특례금리는 얼마 동안 유지되나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "디딤돌은 기본 5년, 버팀목은 기본 4년이에요. 대출 접수일 기준 2년 안에 아이를 더 낳으면 1명당 디딤돌 5년·버팀목 4년씩 늘어나 최장 디딤돌 20년, 버팀목 16년까지 특례금리를 적용받아요." }
+      },
+      {
+        "@type": "Question",
+        "name": "임신 중인 태아도 신생아 특례대출 대상에 포함되나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "아니요. 임신 중인 태아는 포함되지 않아요. 출생신고와 주민등록등본 반영이 끝난 뒤에 신청할 수 있어요. 입양은 대출 접수일 기준 입양아가 만 2세 미만이어야 해요." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="라이프툴즈 홈">
+        <span class="brand-mark" aria-hidden="true">집</span>
+        <span class="brand-name">라이프툴즈</span>
+      </a>
+      <nav class="header-nav" aria-label="주요 메뉴">
+        <a href="index.html#calculators">전체 계산기</a>
+        <a href="https://lab-craft.github.io/money-tools/">머니툴즈</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container page">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <a href="index.html">홈</a><span>›</span><span>신생아 특례대출 계산기</span>
+    </nav>
+
+    <div class="ad-container" data-ad-position="top">
+      <!-- ADSENSE_SLOT_TOP -->
+    </div>
+
+    <header class="page-head">
+      <p class="eyebrow">2026년 11월 26일 고시 기준 · 디딤돌·버팀목</p>
+      <h1>신생아 특례대출 계산기</h1>
+      <p class="lead">소득·순자산·주택가를 넣으면 신생아 특례 디딤돌(구입)·버팀목(전세) 자격, 소득 구간별 특례금리, 예상 한도와 월 상환액을 알려드려요.</p>
+      <p class="updated-note">2026년 12월 기준 · 2025.6.27 이후 계약 기준 한도(디딤돌 4억·버팀목 2.4억) · 특례금리 2026.11.26 고시</p>
+    </header>
+
+    <form class="card" id="calc-form" novalidate>
+      <div class="field">
+        <span class="field-label" id="product-label">상품 유형</span>
+        <div class="segmented" role="radiogroup" aria-labelledby="product-label">
+          <label><input type="radio" name="product" value="didimdol" checked><span>디딤돌 (집 구입)</span></label>
+          <label><input type="radio" name="product" value="beotimok"><span>버팀목 (전세)</span></label>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="income">부부합산 연소득</label>
+          <div class="input-wrap">
+            <input type="text" id="income" value="5,000" inputmode="numeric" data-comma="true" autocomplete="off">
+            <span class="unit">만원</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="netAssets">부부합산 순자산</label>
+          <div class="input-wrap">
+            <input type="text" id="netAssets" value="20,000" inputmode="numeric" data-comma="true" autocomplete="off">
+            <span class="unit">만원</span>
+          </div>
+        </div>
+      </div>
+      <p class="field-hint" style="margin:-8px 0 16px">순자산 = 부동산·금융자산·자동차 등 자산 − 부채. 2026년 기준 디딤돌 5억 1,100만 원, 버팀목 3억 4,500만 원 이하여야 해요.</p>
+
+      <div class="field">
+        <label class="toggle" for="dualIncome">
+          <span class="toggle-text">
+            <strong>맞벌이 가구예요</strong>
+            <small>부부합산 2억 원까지 가능 (단, 부부 각 1억 3,000만 원 이하)</small>
+          </span>
+          <input type="checkbox" id="dualIncome">
+          <span class="switch" aria-hidden="true"></span>
+        </label>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="price"><span id="price-label-text">매매가·분양가 (담보주택 평가액)</span></label>
+          <div class="input-wrap">
+            <input type="text" id="price" value="60,000" inputmode="numeric" data-comma="true" autocomplete="off">
+            <span class="unit">만원</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="area">전용면적</label>
+          <div class="input-wrap">
+            <input type="text" id="area" value="84" inputmode="decimal" autocomplete="off">
+            <span class="unit">㎡</span>
+          </div>
+        </div>
+      </div>
+      <p class="field-hint" style="margin:-8px 0 16px">디딤돌은 담보주택 평가액 9억 원 이하·전용 85㎡ 이하, 버팀목은 임차보증금 수도권 5억·수도권 외 4억 원 이하·전용 85㎡ 이하(수도권 외 읍·면 100㎡)가 대상이에요.</p>
+
+      <div class="field">
+        <span class="field-label" id="region-label">주택 소재 지역</span>
+        <div class="segmented" role="radiogroup" aria-labelledby="region-label">
+          <label><input type="radio" name="region" value="capital" checked><span>수도권 (서울·경기·인천)</span></label>
+          <label><input type="radio" name="region" value="local"><span>지방</span></label>
+        </div>
+        <p class="field-hint">지방 소재 주택은 특례금리가 0.2%p 낮아져요.</p>
+      </div>
+
+      <div class="field" id="term-wrap">
+        <label for="termYears">대출 기간 (디딤돌)</label>
+        <div class="input-wrap">
+          <select id="termYears">
+            <option value="10">10년</option>
+            <option value="15">15년</option>
+            <option value="20">20년</option>
+            <option value="30" selected>30년</option>
+          </select>
+        </div>
+        <p class="field-hint">기간이 길수록 금리가 조금 높아져요. 버팀목은 2년 단위로 기한을 연장해 최장 12년(미성년 자녀 있으면 최장 20년) 이용해요.</p>
+      </div>
+
+      <div class="field" id="firsttime-wrap">
+        <label class="toggle" for="firstTime">
+          <span class="toggle-text">
+            <strong>생애최초 주택 구입이에요</strong>
+            <small>수도권 외 지역은 LTV 80% 적용 (수도권·규제지역은 70%)</small>
+          </span>
+          <input type="checkbox" id="firstTime" checked>
+          <span class="switch" aria-hidden="true"></span>
+        </label>
+      </div>
+
+      <div class="field" id="refi-wrap">
+        <label class="toggle" for="oneHouseRefi">
+          <span class="toggle-text">
+            <strong>1주택자 대환대출 (디딤돌)</strong>
+            <small>기존 주택담보대출을 신생아 특례로 갈아탈 때 · 소득 1.3억 원 이하만 가능</small>
+          </span>
+          <input type="checkbox" id="oneHouseRefi">
+          <span class="switch" aria-hidden="true"></span>
+        </label>
+      </div>
+
+      <div class="field-row" style="margin-top:16px">
+        <div class="field">
+          <label for="extraBirths">추가 출산 자녀 수</label>
+          <div class="input-wrap">
+            <select id="extraBirths">
+              <option value="0" selected>0명</option>
+              <option value="1">1명</option>
+              <option value="2">2명</option>
+              <option value="3">3명 이상</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label>2년 내 출산·입양 요건</label>
+          <label class="toggle" for="birthOk" style="height:52px">
+            <span class="toggle-text"><strong>충족해요</strong></span>
+            <input type="checkbox" id="birthOk" checked>
+            <span class="switch" aria-hidden="true"></span>
+          </label>
+        </div>
+      </div>
+      <p class="field-hint">대출 접수일 기준 2년 안에 아이를 더 낳으면 특례금리 기간이 늘어나요(디딤돌 1명당 5년, 버팀목 1명당 4년).</p>
+    </form>
+
+    <section class="result-card result-card--accent" id="result" aria-live="polite">
+      <p class="result-label">예상 특례금리</p>
+      <p class="result-value"><span id="out-rate">0%</span></p>
+      <p class="result-sub">특례금리 적용 <strong id="out-special-years">5년</strong> · 추가 출산 <strong id="out-extra-births">0명</strong> · 소득 <strong id="out-income-label">-</strong></p>
+      <div class="result-badges">
+        <span class="badge badge--blue" id="out-eligible-badge">신청 요건 충족</span>
+        <span class="badge" id="out-rate-badge">특례금리 기본 5년</span>
+        <span class="badge">지방 인하 <span id="out-local-discount">없음</span></span>
+      </div>
+      <p class="result-sub" id="out-eligible-note" style="margin-top:12px"></p>
+    </section>
+
+    <section class="section" aria-label="예상 한도와 상환액">
+      <div class="stat-grid">
+        <div class="stat-box">
+          <p class="stat-label">예상 대출 한도</p>
+          <p class="stat-value" id="out-limit">0만원</p>
+        </div>
+        <div class="stat-box">
+          <p class="stat-label" id="out-monthly-label">원리금균등 월 상환액</p>
+          <p class="stat-value" id="out-monthly">0원</p>
+        </div>
+        <div class="stat-box">
+          <p class="stat-label">총 이자 (대출기간 전체)</p>
+          <p class="stat-value" id="out-total-interest">0원</p>
+        </div>
+      </div>
+      <p class="field-hint" id="out-loan-summary" style="margin-top:10px"></p>
+    </section>
+
+    <section class="card section" aria-labelledby="detail-title">
+      <h2 class="section-title mt-0" id="detail-title">한도·금리 계산 내역</h2>
+      <div class="table-wrap">
+        <table class="data data--plain data--kv">
+          <thead>
+            <tr><th scope="col">항목</th><th scope="col" class="num">금액 · 조건</th></tr>
+          </thead>
+          <tbody id="loan-breakdown"></tbody>
+        </table>
+      </div>
+      <div class="stat-grid" style="margin-top:14px">
+        <div class="stat-box">
+          <p class="stat-label">상품 최대 한도</p>
+          <p class="stat-value" id="out-max-cap">0원</p>
+        </div>
+        <div class="stat-box">
+          <p class="stat-label">LTV 한도</p>
+          <p class="stat-value" id="out-ltv-limit">0원</p>
+        </div>
+        <div class="stat-box">
+          <p class="stat-label">DTI 60% 한도</p>
+          <p class="stat-value" id="out-dti-limit">0원</p>
+        </div>
+      </div>
+      <p class="table-note" style="margin-top:10px">기본 특례금리 <strong id="out-rate-base">0%</strong> · LTV <strong id="out-ltv">0%</strong> · 주택가·보증금 상한 <strong id="out-price-limit">0원</strong> · 특례 종료 후 가산 <strong id="out-post-add">-</strong></p>
+      <p class="table-note">※ 한도는 ① 상품 최대 한도 ② 매매가(전세보증금) ③ LTV ④ DTI 중 가장 작은 금액이에요. 실제 한도·금리는 은행 심사, 자산심사, 계약 체결일(2025.6.27 전후)에 따라 달라져요.</p>
+    </section>
+
+    <div data-cpa-slot="newborn-loan">
+      <!-- CPA_CTA_SLOT -->
+    </div>
+
+    <section class="section" aria-labelledby="basis-title">
+      <h2 class="section-title" id="basis-title">2026년 신생아 특례대출 요건</h2>
+      <div class="table-wrap">
+        <table class="data data--plain data--rates data--fit3">
+          <thead>
+            <tr><th scope="col">구분</th><th scope="col">디딤돌 (구입)</th><th scope="col">버팀목 (전세)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>대상</td><td>2년 내 출산·입양 무주택 세대주 (1주택자 대환)</td><td>2년 내 출산·입양 무주택 세대주</td></tr>
+            <tr><td>부부합산 소득</td><td colspan="2">1억 3,000만 원 이하 (맞벌이 2억 원 이하 · 부부 각 1억 3,000만 원 이하)</td></tr>
+            <tr><td>순자산 (2026년)</td><td>5억 1,100만 원 이하</td><td>3억 4,500만 원 이하</td></tr>
+            <tr><td>한도</td><td>4억 원 (LTV 70%·생애최초 80%, DTI 60%)</td><td>2억 4,000만 원 (보증금의 80% 이내)</td></tr>
+            <tr><td>대상 주택</td><td>평가액 9억 원 이하<br>전용 85㎡ 이하</td><td>보증금 수도권 5억·지방 4억 이하<br>전용 85㎡ 이하</td></tr>
+            <tr><td>특례금리</td><td>연 1.80~4.50%</td><td>연 1.30~4.30%</td></tr>
+            <tr><td>특례기간</td><td>기본 5년 + 출산 1명당 5년 (최대 20년)</td><td>기본 4년 + 출산 1명당 4년 (최대 16년)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">※ 2025년 6월 27일 이전 계약은 디딤돌 5억 원·버팀목 3억 원 한도가 적용돼요. 지방 소재 주택은 0.2%p 인하돼요. 특례금리 종료 후에는 디딤돌은 소득 8,500만 원 이하 +0.75%p, 버팀목은 7,500만 원 이하 +0.60%p의 가산금리가 붙어요.</p>
+
+      <h3 class="field-label" style="margin-top:20px">신생아 특례 디딤돌 특례금리 (연, 2026.11.26 고시)</h3>
+      <div class="table-wrap">
+        <table class="data data--plain data--rates">
+          <thead>
+            <tr><th scope="col">부부합산 소득</th><th scope="col" class="num">10년</th><th scope="col" class="num">15년</th><th scope="col" class="num">20년</th><th scope="col" class="num">30년</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>2,000만 이하</td><td class="num">1.80%</td><td class="num">1.90%</td><td class="num">2.00%</td><td class="num">2.05%</td></tr>
+            <tr><td>2,000~4,000만</td><td class="num">2.15%</td><td class="num">2.25%</td><td class="num">2.35%</td><td class="num">2.40%</td></tr>
+            <tr><td>4,000~6,000만</td><td class="num">2.40%</td><td class="num">2.50%</td><td class="num">2.60%</td><td class="num">2.65%</td></tr>
+            <tr><td>6,000~8,500만</td><td class="num">2.65%</td><td class="num">2.75%</td><td class="num">2.85%</td><td class="num">2.90%</td></tr>
+            <tr><td>8,500만~1억</td><td class="num">2.90%</td><td class="num">3.00%</td><td class="num">3.10%</td><td class="num">3.20%</td></tr>
+            <tr><td>1억~1.3억</td><td class="num">3.20%</td><td class="num">3.30%</td><td class="num">3.40%</td><td class="num">3.50%</td></tr>
+            <tr><td>맞벌이 1.3~1.5억</td><td class="num">3.50%</td><td class="num">3.60%</td><td class="num">3.70%</td><td class="num">3.80%</td></tr>
+            <tr><td>맞벌이 1.5~1.7억</td><td class="num">3.85%</td><td class="num">3.95%</td><td class="num">4.05%</td><td class="num">4.15%</td></tr>
+            <tr><td>맞벌이 1.7~2억</td><td class="num">4.20%</td><td class="num">4.30%</td><td class="num">4.40%</td><td class="num">4.50%</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="field-label" style="margin-top:20px">신생아 특례 버팀목 특례금리 (연, 2026.11.26 고시)</h3>
+      <div class="table-wrap">
+        <table class="data data--plain data--rates">
+          <thead>
+            <tr><th scope="col">부부합산 소득</th><th scope="col" class="num">~5천</th><th scope="col" class="num">5천~1억</th><th scope="col" class="num">1~1.5억</th><th scope="col" class="num">1.5억↑</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>2,000만 이하</td><td class="num">1.30%</td><td class="num">1.40%</td><td class="num">1.50%</td><td class="num">1.60%</td></tr>
+            <tr><td>2,000~4,000만</td><td class="num">1.60%</td><td class="num">1.70%</td><td class="num">1.80%</td><td class="num">1.90%</td></tr>
+            <tr><td>4,000~6,000만</td><td class="num">1.90%</td><td class="num">2.00%</td><td class="num">2.10%</td><td class="num">2.20%</td></tr>
+            <tr><td>6,000~7,500만</td><td class="num">2.20%</td><td class="num">2.30%</td><td class="num">2.40%</td><td class="num">2.50%</td></tr>
+            <tr><td>7,500만~1억</td><td class="num">2.55%</td><td class="num">2.65%</td><td class="num">2.75%</td><td class="num">2.85%</td></tr>
+            <tr><td>1억~1.3억</td><td class="num">2.90%</td><td class="num">3.00%</td><td class="num">3.10%</td><td class="num">3.20%</td></tr>
+            <tr><td>맞벌이 1.3~1.5억</td><td class="num">3.25%</td><td class="num">3.35%</td><td class="num">3.45%</td><td class="num">3.55%</td></tr>
+            <tr><td>맞벌이 1.5~1.7억</td><td class="num">3.60%</td><td class="num">3.70%</td><td class="num">3.80%</td><td class="num">3.90%</td></tr>
+            <tr><td>맞벌이 1.7~2억</td><td class="num">4.00%</td><td class="num">4.10%</td><td class="num">4.20%</td><td class="num">4.30%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">※ 표의 소득·보증금 단위는 만 원이에요(예: 5천 = 5,000만 원, 1.5억 = 1억 5,000만 원). 디딤돌은 고정금리, 버팀목은 변동금리예요. 디딤돌 월 상환액은 원리금균등, 버팀목 월 상환액은 이자만 내는 만기일시 상환을 가정했어요.</p>
+    </section>
+
+    <section class="section faq" aria-labelledby="faq-title">
+      <h2 class="section-title" id="faq-title">자주 묻는 질문</h2>
+      <details>
+        <summary>신생아 특례대출은 누가 받을 수 있나요?</summary>
+        <div class="faq-a"><p>대출 접수일 기준 2년 안에 출산·입양한 무주택 세대주가 대상이에요(2023년 1월 1일 이후 출생아부터). 부부합산 연소득 1억 3,000만 원 이하(맞벌이 2억 원 이하, 부부 각 1.3억 원 이하), 순자산은 디딤돌 5억 1,100만 원·버팀목 3억 4,500만 원 이하여야 해요.</p></div>
+      </details>
+      <details>
+        <summary>2026년 신생아 특례대출 금리는 얼마인가요?</summary>
+        <div class="faq-a"><p>2026년 11월 26일 고시 기준으로 디딤돌은 연 1.80~4.50%, 버팀목은 연 1.30~4.30%예요. 부부합산 소득 구간과 대출기간(디딤돌) 또는 임차보증금(버팀목)에 따라 정해지고, 지방 소재 주택은 0.2%p 낮아져요.</p></div>
+      </details>
+      <details>
+        <summary>디딤돌과 버팀목 한도는 각각 얼마인가요?</summary>
+        <div class="faq-a"><p>2025년 6월 27일 이후 계약 기준으로 디딤돌(구입)은 최대 4억 원(LTV 70%·생애최초 80%, DTI 60%), 버팀목(전세)은 최대 2억 4,000만 원(임차보증금의 80% 이내)이에요. 이전 계약은 디딤돌 5억 원·버팀목 3억 원이 적용됩니다.</p></div>
+      </details>
+      <details>
+        <summary>특례금리는 얼마 동안 유지되나요?</summary>
+        <div class="faq-a"><p>디딤돌은 기본 5년, 버팀목은 기본 4년이에요. 대출 접수일 기준 2년 안에 아이를 더 낳으면 1명당 디딤돌 5년·버팀목 4년씩 늘어나 최장 디딤돌 20년, 버팀목 16년까지 특례금리를 적용받아요.</p></div>
+      </details>
+      <details>
+        <summary>임신 중인 태아도 신생아 특례대출 대상에 포함되나요?</summary>
+        <div class="faq-a"><p>아니요. 임신 중인 태아는 포함되지 않아요. 출생신고와 주민등록등본 반영이 끝난 뒤에 신청할 수 있어요. 입양은 대출 접수일 기준 입양아가 만 2세 미만이어야 해요.</p></div>
+      </details>
+    </section>
+
+    <nav class="related" aria-labelledby="related-title">
+      <h2 class="section-title mt-0" id="related-title">다른 계산기도 써 보세요</h2>
+      <div class="related-list">
+        <a href="rent.html">전월세 전환율 계산기 <span class="r-arrow">→</span></a>
+        <a href="realty-tax.html">중개보수·취득세 <span class="r-arrow">→</span></a>
+        <a href="dsr.html">DSR 주담대 한도 <span class="r-arrow">→</span></a>
+        <a href="child-benefit.html">부모급여·아동수당 <span class="r-arrow">→</span></a>
+        <a href="parental-leave.html">육아휴직 급여 <span class="r-arrow">→</span></a>
+        <a href="https://lab-craft.github.io/money-tools/">머니툴즈 계산기 6종 <span class="r-arrow">→</span></a>
+      </div>
+    </nav>
+
+    <div class="ad-container" data-ad-position="bottom">
+      <!-- ADSENSE_SLOT_BOTTOM -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-brand">라이프툴즈 · 부동산·출산·육아 무료 계산기</p>
+      <p>이 사이트의 계산 결과는 입력값을 바탕으로 한 참고용 추정치이며, 실제 금액·세금·대출 한도는 기관의 고시와 개인 상황에 따라 달라질 수 있습니다. 법률·세무·투자 자문이 아닙니다.</p>
+      <nav class="footer-links" aria-label="계산기 바로가기">
+        <a href="rent.html">전월세 전환율</a>
+        <a href="realty-tax.html">중개보수·취득세</a>
+        <a href="dsr.html">DSR 한도</a>
+        <a href="newborn-loan.html">신생아 특례대출</a>
+        <a href="child-benefit.html">부모급여·아동수당</a>
+        <a href="parental-leave.html">육아휴직 급여</a>
+        <a href="https://lab-craft.github.io/money-tools/">머니툴즈 (생활·금융)</a>
+      </nav>
+      <p class="footer-copy">© 2026 라이프툴즈. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="assets/calc-core.js"></script>
+  <script src="assets/common.js"></script>
+  <script src="assets/pages/newborn-loan.js"></script>
+</body>
+</html>

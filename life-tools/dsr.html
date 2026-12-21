@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>DSR 주담대 한도 계산기 | 스트레스 DSR 반영 | 라이프툴즈</title>
+  <meta name="description" content="연소득과 기존 대출을 넣으면 2026년 하반기 스트레스 DSR(수도권·규제지역 3.0%·지방 0.75%)을 반영한 DSR 40% 기준 최대 주택담보대출 한도와 월 상환액을 계산해 드려요. 무료 계산기.">
+  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="naver-site-verification" content="fb315ef83c0cab2cfabe09ef54b20303c41422eb" />
+  <link rel="canonical" href="https://lab-craft.github.io/life-tools/dsr.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="라이프툴즈">
+  <meta property="og:title" content="DSR 주담대 한도 계산기 | 스트레스 DSR 반영 | 라이프툴즈">
+  <meta property="og:description" content="스트레스 DSR을 반영한 DSR 40% 기준 최대 주담대 한도와 월 상환액을 무료로 계산하세요.">
+  <meta property="og:url" content="https://lab-craft.github.io/life-tools/dsr.html">
+  <meta property="og:image" content="https://lab-craft.github.io/life-tools/assets/og-image.png">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DSR 주담대 한도 계산기 | 라이프툴즈">
+  <meta name="twitter:description" content="스트레스 DSR을 반영한 DSR 40% 기준 최대 주담대 한도를 계산하세요.">
+  <meta name="twitter:image" content="https://lab-craft.github.io/life-tools/assets/og-image.png">
+  <meta name="theme-color" content="#3182F6">
+  <meta name="format-detection" content="telephone=no">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "DSR · 주담대 예상 한도 계산기",
+    "url": "https://lab-craft.github.io/life-tools/dsr.html",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "inLanguage": "ko-KR",
+    "description": "연소득과 기존 대출을 반영해 스트레스 DSR 기준 최대 주택담보대출 한도를 계산하는 무료 계산기.",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "DSR은 무엇인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "DSR(총부채원리금상환비율)은 1년 동안 갚아야 하는 모든 가계대출의 원금과 이자를 연소득으로 나눈 비율이에요. 은행권은 40%, 제2금융권은 50% 이내로 규제합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "스트레스 DSR은 뭐고 2026년 하반기 금리는 얼마인가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "금리 상승 가능성을 반영해 실제 금리에 가산금리를 더해 DSR을 계산하는 제도예요. 2026년 하반기에는 수도권·규제지역 주담대 변동형에 3.0%p, 지방 비규제지역 주담대에는 0.75%p(스트레스 금리 1.5% × 적용비율 50%), 신용대출 등에는 1.5%p가 반영됩니다. 실제로 내는 이자는 그대로예요." }
+      },
+      {
+        "@type": "Question",
+        "name": "계산기 한도와 은행에서 알려 주는 한도가 왜 다른가요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "이 계산기는 DSR 40%(2금융 50%)만 반영해요. 실제 대출은 LTV(규제지역 40%·비규제 70%), 수도권·규제지역 주택가격별 절대 한도(15억 이하 6억·15억 초과 25억 이하 4억·25억 초과 2억), 카드론·신용대출 등 기존 부채, 소득 인정 방식까지 함께 심사합니다." }
+      },
+      {
+        "@type": "Question",
+        "name": "신용대출도 DSR 계산에 들어가나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "네. 신용대출·카드론 등 모든 가계대출의 연간 원리금 상환액이 DSR에 합산돼요. 신용대출은 총 잔액이 1억 원을 초과하는 경우에만 스트레스 금리 1.5%가 붙고, 그 이하는 스트레스 금리 없이 실제 금리로 계산해요." }
+      },
+      {
+        "@type": "Question",
+        "name": "고정금리로 받으면 한도가 늘어나나요?",
+        "acceptedAnswer": { "@type": "Answer", "text": "네. 스트레스 금리는 금리 유형에 따라 반영 비율이 달라요. 변동형은 100%, 혼합형·주기형은 고정 기간이 길수록 낮아지고, 30년 만기 기준 고정 기간이 21년 이상(만기의 70% 이상)이면 스트레스 금리를 아예 적용하지 않아요." }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">본문 바로가기</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="라이프툴즈 홈">
+        <span class="brand-mark" aria-hidden="true">집</span>
+        <span class="brand-name">라이프툴즈</span>
+      </a>
+      <nav class="header-nav" aria-label="주요 메뉴">
+        <a href="index.html#calculators">전체 계산기</a>
+        <a href="https://lab-craft.github.io/money-tools/">머니툴즈</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="container page">
+    <nav class="breadcrumb" aria-label="현재 위치">
+      <a href="index.html">홈</a><span>›</span><span>DSR 주담대 한도 계산기</span>
+    </nav>
+
+    <div class="ad-container" data-ad-position="top">
+      <!-- ADSENSE_SLOT_TOP -->
+    </div>
+
+    <header class="page-head">
+      <p class="eyebrow">2026년 하반기 스트레스 DSR 반영</p>
+      <h1>DSR · 주담대 예상 한도 계산기</h1>
+      <p class="lead">연소득과 기존 대출을 넣으면 스트레스 금리를 더한 DSR 기준으로 빌릴 수 있는 최대 주택담보대출 한도와 월 상환액을 알려드려요.</p>
+      <p class="updated-note">2026년 12월 기준 · 스트레스 DSR 2026년 하반기 운영방안(2026.7.1~12.31) · 은행권 DSR 40% / 제2금융권 50%</p>
+    </header>
+
+    <form class="card" id="calc-form" novalidate>
+      <div class="field-row">
+        <div class="field">
+          <label for="annualIncome">연소득 (세전)</label>
+          <div class="input-wrap">
+            <input type="text" id="annualIncome" value="5,000" inputmode="numeric" data-comma="true" autocomplete="off">
+            <span class="unit">만원</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="existingAnnual">기존 대출 연간 원리금</label>
+          <div class="input-wrap">
+            <input type="text" id="existingAnnual" value="0" inputmode="numeric" data-comma="true" autocomplete="off">
+            <span class="unit">만원</span>
+          </div>
+        </div>
+      </div>
+      <p class="field-hint" style="margin:-8px 0 16px">기존 대출이 없다면 0을 입력하세요. 신용대출·자동차할부 등은 1년 동안 갚는 원금과 이자를 합쳐서 넣으면 돼요.</p>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="loanRate">주담대 금리</label>
+          <div class="input-wrap">
+            <input type="text" id="loanRate" value="4.98" inputmode="decimal" autocomplete="off">
+            <span class="unit">%</span>
+          </div>
+        </div>
+        <div class="field">
+          <label for="termYears">대출 기간</label>
+          <div class="input-wrap">
+            <select id="termYears">
+              <option value="10">10년</option>
+              <option value="15">15년</option>
+              <option value="20">20년</option>
+              <option value="25">25년</option>
+              <option value="30" selected>30년</option>
+              <option value="40">40년</option>
+            </select>
+          </div>
+        </div>
+      </div>
+      <p class="field-hint" style="margin:-8px 0 16px">기본값 4.98%는 2026년 10월 예금은행 주택담보대출 가중평균 금리예요.</p>
+
+      <div class="field">
+        <span class="field-label" id="region-label">지역</span>
+        <div class="segmented" role="radiogroup" aria-labelledby="region-label">
+          <label><input type="radio" name="region" value="capital" checked><span>수도권·규제지역</span></label>
+          <label><input type="radio" name="region" value="local"><span>지방 비규제지역</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="rateType">금리 유형</label>
+        <div class="input-wrap">
+          <select id="rateType">
+            <option value="variable" selected>변동형 · 고정 5년 미만</option>
+            <option value="mixed5">혼합형 · 고정 5~9년</option>
+            <option value="mixed9">혼합형 · 고정 9~15년</option>
+            <option value="mixed15">혼합형 · 고정 15~21년</option>
+            <option value="periodic5">주기형 · 주기 5~9년</option>
+            <option value="periodic9">주기형 · 주기 9~15년</option>
+            <option value="periodic15">주기형 · 주기 15~21년</option>
+            <option value="fixed">고정금리 21년 이상 (미적용)</option>
+          </select>
+        </div>
+        <p class="field-hint">고정 기간이 길수록 스트레스 금리 반영 비율이 낮아져 한도가 늘어나요.</p>
+      </div>
+
+      <div class="field">
+        <span class="field-label" id="method-label">상환 방식</span>
+        <div class="segmented" role="radiogroup" aria-labelledby="method-label">
+          <label><input type="radio" name="method" value="equalPayment" checked><span>원리금균등</span></label>
+          <label><input type="radio" name="method" value="equalPrincipal"><span>원금균등</span></label>
+          <label><input type="radio" name="method" value="bullet"><span>만기일시</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <span class="field-label" id="limit-label">DSR 규제 권역</span>
+        <div class="segmented" role="radiogroup" aria-labelledby="limit-label">
+          <label><input type="radio" name="limit" value="bank" checked><span>은행권 DSR 40%</span></label>
+          <label><input type="radio" name="limit" value="nonbank"><span>2금융권 DSR 50%</span></label>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="desiredLoan">희망 대출금 (선택)</label>
+        <div class="input-wrap">
+          <input type="text" id="desiredLoan" value="30,000" inputmode="numeric" data-comma="true" autocomplete="off">
+          <span class="unit">만원</span>
+        </div>
+        <p class="field-hint">희망하는 대출금을 넣으면 이 금액이 DSR 기준을 통과하는지도 함께 계산해 드려요. 0이면 한도만 계산해요.</p>
+      </div>
+    </form>
+
+    <section class="result-card result-card--accent" id="result" aria-live="polite">
+      <p class="result-label">DSR 기준 최대 주담대 한도 (스트레스 적용)</p>
+      <p class="result-value"><span id="out-max-loan">0원</span></p>
+      <p class="result-sub">스트레스 미적용 참고 한도 <strong id="out-max-no-stress">0원</strong> · 스트레스 금리 <strong id="out-stress-rate">+0.00%p</strong> · 산정 금리 <strong id="out-applied-rate">0%</strong> · 실제 금리 <strong id="out-base-rate">0%</strong></p>
+      <div class="result-badges">
+        <span class="badge badge--blue" id="out-dsr-badge">DSR 한도 계산</span>
+        <span class="badge" id="out-limit-label">은행권 DSR 40%</span>
+        <span class="badge">DSR 기준 <span id="out-dsr-limit">40%</span></span>
+        <span class="badge" id="out-region-label">수도권·규제지역 · 변동형</span>
+        <span class="badge" id="out-method-label">원리금균등 · 30년</span>
+      </div>
+      <p class="result-sub" id="out-verdict" style="margin-top:12px"></p>
+    </section>
+
+    <section class="section" aria-label="DSR 요약">
+      <div class="stat-grid">
+        <div class="stat-box">
+          <p class="stat-label">연간 원리금 상환 가능액</p>
+          <p class="stat-value" id="out-budget">0원</p>
+        </div>
+        <div class="stat-box">
+          <p class="stat-label">한도 소진 시 월 상환액 (첫 달)</p>
+          <p class="stat-value" id="out-monthly-max">0원</p>
+        </div>
+        <div class="stat-box">
+          <p class="stat-label">스트레스로 줄어든 한도</p>
+          <p class="stat-value" id="out-max-diff">0원</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card section" aria-labelledby="detail-title">
+      <h2 class="section-title mt-0" id="detail-title">DSR 계산 내역</h2>
+      <div class="table-wrap">
+        <table class="data data--plain data--kv">
+          <thead>
+            <tr><th scope="col">항목</th><th scope="col" class="num">금액 · 비율</th></tr>
+          </thead>
+          <tbody id="dsr-breakdown"></tbody>
+        </table>
+      </div>
+      <div class="summary-box" style="margin-top:14px">
+        <h3>DSR은 이렇게 계산해요</h3>
+        <ul>
+          <li><strong>DSR</strong> = (연간 원리금 상환액 + 기존 대출 연간 원리금) ÷ 연소득 × 100</li>
+          <li><strong>DSR 산정 금리</strong> = 실제 금리 + 스트레스 금리 × 금리 유형별 반영 비율</li>
+          <li><strong>최대 한도</strong> = 연소득 × DSR 규제 비율 − 기존 대출 연간 원리금으로 월 상환액을 구한 뒤, DSR 산정 금리로 현재가치를 계산</li>
+        </ul>
+      </div>
+      <p class="table-note">※ 희망 대출금 기준 스트레스 DSR <strong id="out-dsr-stress">-</strong> · 스트레스 미적용 DSR <strong id="out-dsr-base">-</strong> · 희망 대출금 <strong id="out-desired-loan">-</strong>의 연간 원리금 <strong id="out-desired-annual">-</strong></p>
+    </section>
+
+    <div data-cpa-slot="dsr">
+      <!-- CPA_CTA_SLOT -->
+    </div>
+
+    <section class="section" aria-labelledby="basis-title">
+      <h2 class="section-title" id="basis-title">2026년 하반기 스트레스 DSR 금리표</h2>
+      <p class="section-desc">30년 만기 주담대 기준, DSR 산정에 더해지는 스트레스 금리예요(2026.7.1~12.31 · 은행연합회 공시).</p>
+      <div class="table-wrap">
+        <table class="data data--plain data--rates">
+          <thead>
+            <tr><th scope="col">금리 유형</th><th scope="col" class="num">수도권·규제</th><th scope="col" class="num">지방 비규제</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>변동형 · 고정 5년 미만</td><td class="num">3.00%p</td><td class="num">0.75%p</td></tr>
+            <tr><td>혼합형 5~9년 미만</td><td class="num">2.40%p</td><td class="num">0.45%p</td></tr>
+            <tr><td>혼합형 9~15년 미만</td><td class="num">1.80%p</td><td class="num">0.30%p</td></tr>
+            <tr><td>혼합형 15~21년 미만</td><td class="num">1.20%p</td><td class="num">0.15%p</td></tr>
+            <tr><td>주기형 5~9년 미만</td><td class="num">1.20%p</td><td class="num">0.23%p</td></tr>
+            <tr><td>주기형 9~15년 미만</td><td class="num">0.90%p</td><td class="num">0.15%p</td></tr>
+            <tr><td>주기형 15~21년 미만</td><td class="num">0.60%p</td><td class="num">0.08%p</td></tr>
+            <tr><td>고정 기간·변동주기 21년 이상</td><td class="num">미적용</td><td class="num">미적용</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note">※ 지방 비규제지역은 스트레스 금리 1.5%에 2단계 기본 적용비율 50%를 곱해 반영해요(2026.12.10 발표로 2027년 상반기까지 연장). 신용대출·기타대출은 스트레스 금리 1.5%·적용비율 100%이고, 신용대출은 총 잔액 1억 원 초과 시에만 적용돼요.</p>
+
+      <div class="notice" style="margin-top:14px">
+        <span class="notice-icon">!</span>
+        <span><strong>실제 한도는 더 작을 수 있어요.</strong> 규제지역 무주택자 LTV 40%·비규제 70%, 수도권·규제지역 주택가격별 절대 한도(15억 원 이하 6억 · 15억 초과~25억 이하 4억 · 25억 초과 2억), 생애최초 LTV 70% 같은 기준이 함께 적용돼요. 2027년 1월 1일부터는 소득 증가율에 따라 최근 2~3년 평균 소득을 쓰는 방식도 예정돼 있어요.</span>
+      </div>
+    </section>
+
+    <section class="section faq" aria-labelledby="faq-title">
+      <h2 class="section-title" id="faq-title">자주 묻는 질문</h2>
+      <details>
+        <summary>DSR은 무엇인가요?</summary>
+        <div class="faq-a"><p>DSR(총부채원리금상환비율)은 1년 동안 갚아야 하는 모든 가계대출의 원금과 이자를 연소득으로 나눈 비율이에요. 은행권은 40%, 제2금융권은 50% 이내로 규제합니다.</p></div>
+      </details>
+      <details>
+        <summary>스트레스 DSR은 뭐고 2026년 하반기 금리는 얼마인가요?</summary>
+        <div class="faq-a"><p>금리 상승 가능성을 반영해 실제 금리에 가산금리를 더해 DSR을 계산하는 제도예요. 2026년 하반기에는 수도권·규제지역 주담대 변동형에 3.0%p, 지방 비규제지역 주담대에는 0.75%p(스트레스 금리 1.5% × 적용비율 50%), 신용대출 등에는 1.5%p가 반영됩니다. 실제로 내는 이자는 그대로예요.</p></div>
+      </details>
+      <details>
+        <summary>계산기 한도와 은행에서 알려 주는 한도가 왜 다른가요?</summary>
+        <div class="faq-a"><p>이 계산기는 DSR 40%(2금융 50%)만 반영해요. 실제 대출은 LTV(규제지역 40%·비규제 70%), 수도권·규제지역 주택가격별 절대 한도(15억 이하 6억·15억 초과 25억 이하 4억·25억 초과 2억), 카드론·신용대출 등 기존 부채, 소득 인정 방식까지 함께 심사합니다.</p></div>
+      </details>
+      <details>
+        <summary>신용대출도 DSR 계산에 들어가나요?</summary>
+        <div class="faq-a"><p>네. 신용대출·카드론 등 모든 가계대출의 연간 원리금 상환액이 DSR에 합산돼요. 신용대출은 총 잔액이 1억 원을 초과하는 경우에만 스트레스 금리 1.5%가 붙고, 그 이하는 스트레스 금리 없이 실제 금리로 계산해요.</p></div>
+      </details>
+      <details>
+        <summary>고정금리로 받으면 한도가 늘어나나요?</summary>
+        <div class="faq-a"><p>네. 스트레스 금리는 금리 유형에 따라 반영 비율이 달라요. 변동형은 100%, 혼합형·주기형은 고정 기간이 길수록 낮아지고, 30년 만기 기준 고정 기간이 21년 이상(만기의 70% 이상)이면 스트레스 금리를 아예 적용하지 않아요.</p></div>
+      </details>
+    </section>
+
+    <nav class="related" aria-labelledby="related-title">
+      <h2 class="section-title mt-0" id="related-title">다른 계산기도 써 보세요</h2>
+      <div class="related-list">
+        <a href="rent.html">전월세 전환율 계산기 <span class="r-arrow">→</span></a>
+        <a href="realty-tax.html">중개보수·취득세 <span class="r-arrow">→</span></a>
+        <a href="newborn-loan.html">신생아 특례대출 <span class="r-arrow">→</span></a>
+        <a href="child-benefit.html">부모급여·아동수당 <span class="r-arrow">→</span></a>
+        <a href="parental-leave.html">육아휴직 급여 <span class="r-arrow">→</span></a>
+        <a href="https://lab-craft.github.io/money-tools/">머니툴즈 계산기 6종 <span class="r-arrow">→</span></a>
+      </div>
+    </nav>
+
+    <div class="ad-container" data-ad-position="bottom">
+      <!-- ADSENSE_SLOT_BOTTOM -->
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p class="footer-brand">라이프툴즈 · 부동산·출산·육아 무료 계산기</p>
+      <p>이 사이트의 계산 결과는 입력값을 바탕으로 한 참고용 추정치이며, 실제 금액·세금·대출 한도는 기관의 고시와 개인 상황에 따라 달라질 수 있습니다. 법률·세무·투자 자문이 아닙니다.</p>
+      <nav class="footer-links" aria-label="계산기 바로가기">
+        <a href="rent.html">전월세 전환율</a>
+        <a href="realty-tax.html">중개보수·취득세</a>
+        <a href="dsr.html">DSR 한도</a>
+        <a href="newborn-loan.html">신생아 특례대출</a>
+        <a href="child-benefit.html">부모급여·아동수당</a>
+        <a href="parental-leave.html">육아휴직 급여</a>
+        <a href="https://lab-craft.github.io/money-tools/">머니툴즈 (생활·금융)</a>
+      </nav>
+      <p class="footer-copy">© 2026 라이프툴즈. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="assets/calc-core.js"></script>
+  <script src="assets/common.js"></script>
+  <script src="assets/pages/dsr.js"></script>
+</body>
+</html>
