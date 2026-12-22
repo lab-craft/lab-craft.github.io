@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>블로그 대량 배포 | 200건 120만 원 · 1,000건 300만 원 · 업체 전용 상세페이지 제작 기본 포함</title>
+<meta name="description" content="블로그 대량 배포 실행사 직영. 200건 120만 원(건당 6,000원), 1,000건 300만 원(건당 3,000원), 부가세 별도. 업체 전용 상세페이지 제작 기본 포함. 상담 후 회사 카드결제·세금계산서 발행.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://lab-craft.github.io/blog-marketing/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:site_name" content="블로그 대량 배포">
+<meta property="og:title" content="블로그 대량 배포 | 200건 120만 원 · 1,000건 300만 원 · 업체 전용 상세페이지 제작 기본 포함">
+<meta property="og:description" content="블로그 대량 배포 실행사 직영. 200건 120만 원(건당 6,000원), 1,000건 300만 원(건당 3,000원), 부가세 별도. 업체 전용 상세페이지 제작 기본 포함.">
+<meta property="og:url" content="https://lab-craft.github.io/blog-marketing/">
+<meta name="twitter:card" content="summary">
+<meta name="google-site-verification" content="MJCtEshxP-gnPqNgjr1cE-ScJy3E_0pMWkRBoJ51RDs">
+<meta name="naver-site-verification" content="fb315ef83c0cab2cfabe09ef54b20303c41422eb">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Service","name":"블로그 대량 배포","serviceType":"업체 블로그 대량 배포","description":"업체 블로그 대량 배포 실행사 직영. 200건 120만 원(건당 6,000원), 1,000건 300만 원(건당 3,000원), 부가세 별도. 업체 전용 상세페이지 제작 기본 포함.","areaServed":"KR","url":"https://lab-craft.github.io/blog-marketing/","offers":[{"@type":"Offer","name":"200건","price":"1200000","priceCurrency":"KRW"},{"@type":"Offer","name":"1,000건","price":"3000000","priceCurrency":"KRW"}]}
+</script>
+<!--
+  ============================================================
+  [교체 안내] 이 파일에서 손볼 곳만 모아 둔 목록
+  1) 회사 정보          : footer의 "[교체] 회사 정보" 주석 참고
+  2) 상담 폼 수신처      : 검색 "FORM_ENDPOINT" — FormSubmit(yeko7@naver.com) 연결됨 · 비우면 데모 모드
+  3) 상세페이지 샘플 이미지: 검색 "[교체] 샘플" — <div class="sample-thumb"> 안을 <img>로 교체
+  4) 히어로 배경 사진     : 검색 "[교체] 히어로 이미지"
+  * 외부 폰트·스크립트·트래커 없음. CSS·JS 모두 이 파일 안에 있음.
+  ============================================================
+-->
+<style>
+:root{
+  --ink:#13213c;
+  --ink-2:#3b4a63;
+  --ink-3:#64748b;
+  --bg:#f6f7f9;
+  --card:#ffffff;
+  --line:#e3e7ee;
+  --line-2:#cfd6e2;
+  --brand:#17427a;
+  --brand-2:#1e5aa8;
+  --accent:#e8742a;
+  --accent-soft:#fff3e8;
+  --ok:#0f7b5f;
+  --ok-soft:#e9f7f2;
+  --radius:16px;
+  --shadow:0 1px 2px rgba(19,33,60,.06), 0 8px 24px rgba(19,33,60,.06);
+  --max:1080px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Pretendard","Pretendard Variable","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","맑은 고딕",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  font-size:17px;line-height:1.65;letter-spacing:-0.01em;word-break:keep-all;
+}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+button{font:inherit}
+.container{width:100%;max-width:var(--max);margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:-9999px;top:0;background:#fff;padding:10px 14px;z-index:100}
+.skip:focus{left:10px;top:10px}
+
+/* ---------- header ---------- */
+.site-header{
+  position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);
+  backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line);
+}
+.header-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-0.02em;white-space:nowrap}
+.brand-mark{width:30px;height:30px;border-radius:8px;background:var(--brand);color:#fff;display:grid;place-items:center;font-size:14px;font-weight:800}
+.nav{display:flex;gap:22px;font-size:15px;color:var(--ink-2)}
+.nav a{padding:6px 2px;border-bottom:2px solid transparent}
+.nav a:hover{border-color:var(--brand);color:var(--ink)}
+.header-cta{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  background:var(--brand);color:#fff;font-weight:700;font-size:15px;
+  padding:10px 16px;border-radius:10px;white-space:nowrap;transition:.15s;
+}
+.header-cta:hover{background:var(--brand-2)}
+@media (max-width:860px){ .nav{display:none} }
+@media (max-width:400px){ .brand{font-size:16px} .header-cta{padding:9px 12px;font-size:14px} }
+
+/* ---------- buttons ---------- */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  border-radius:12px;font-weight:800;letter-spacing:-0.01em;cursor:pointer;
+  padding:15px 22px;font-size:17px;border:0;transition:transform .12s ease, background .15s, box-shadow .15s;
+}
+.btn:active{transform:translateY(1px)}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 6px 18px rgba(232,116,42,.28)}
+.btn-primary:hover{background:#d8651c}
+.btn-ghost{background:#fff;color:var(--ink);border:1.5px solid var(--line-2)}
+.btn-ghost:hover{border-color:var(--brand);color:var(--brand)}
+.btn-sm{padding:11px 16px;font-size:15px;border-radius:10px}
+.btn-block{width:100%}
+
+/* ---------- sections ---------- */
+section{padding:72px 0}
+section.tight{padding:48px 0}
+.sec-head{margin:0 0 28px}
+.eyebrow{
+  display:inline-block;font-size:14px;font-weight:800;color:var(--brand);
+  background:#e9f0fa;border-radius:999px;padding:5px 12px;margin:0 0 12px;letter-spacing:0;
+}
+h1,h2,h3{line-height:1.3;letter-spacing:-0.03em;margin:0}
+h2{font-size:clamp(24px,3.4vw,34px);font-weight:800}
+h3{font-size:20px;font-weight:800}
+.sec-desc{margin:12px 0 0;color:var(--ink-2);font-size:17px;max-width:720px}
+.center{text-align:center}
+.center .sec-desc{margin-left:auto;margin-right:auto}
+
+/* ---------- hero ---------- */
+.hero{padding:56px 0 56px;background:linear-gradient(180deg,#fff 0%, #f1f5fb 100%);border-bottom:1px solid var(--line)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(30px,4.6vw,48px);font-weight:900}
+.hero .lead{margin:18px 0 0;font-size:clamp(17px,2vw,20px);color:var(--ink-2)}
+.hero .lead strong{color:var(--ink);box-shadow:inset 0 -10px 0 #ffe3c9}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.hero-note{margin-top:14px;font-size:14px;color:var(--ink-3)}
+.hero-card{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:24px}
+.hero-card h2{font-size:17px;font-weight:800;color:var(--ink-2);margin-bottom:14px;letter-spacing:-0.02em}
+.stat-row{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:13px 0;border-top:1px dashed var(--line-2)}
+.stat-row:first-of-type{border-top:0;padding-top:2px}
+.stat-label{font-size:15px;color:var(--ink-2)}
+.stat-value{font-size:22px;font-weight:900;white-space:nowrap}
+.stat-value small{font-size:13px;font-weight:700;color:var(--ink-3);margin-left:2px}
+.highlight-line{
+  margin-top:16px;background:var(--accent-soft);border:1px solid #ffd7b8;color:#8a3e0b;
+  border-radius:12px;padding:12px 14px;font-size:15px;font-weight:700;line-height:1.5;
+}
+@media (max-width:900px){
+  .hero{padding:36px 0 44px}
+  .hero-grid{grid-template-columns:1fr;gap:24px}
+}
+
+/* ---------- trust cards ---------- */
+.trust{padding:0;margin-top:-28px;position:relative;z-index:2}
+.trust-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.trust-item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:var(--shadow);display:flex;gap:12px;align-items:flex-start}
+.trust-ico{flex:0 0 auto;width:34px;height:34px;border-radius:9px;background:#e9f0fa;color:var(--brand);display:grid;place-items:center;font-weight:900;font-size:15px}
+.trust-item strong{display:block;font-size:16px;line-height:1.35}
+.trust-item span{display:block;font-size:14px;color:var(--ink-3);margin-top:2px;line-height:1.45}
+@media (max-width:820px){ .trust{margin-top:0;padding:20px 0 0} .trust-grid{grid-template-columns:1fr} }
+
+/* ---------- pain ---------- */
+.pain-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:8px}
+.pain-item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 18px 18px 48px;position:relative;color:var(--ink-2);font-size:16px}
+.pain-item::before{content:"✓";position:absolute;left:18px;top:18px;width:22px;height:22px;border-radius:50%;background:#eef2f8;color:var(--brand);font-size:13px;font-weight:900;display:grid;place-items:center}
+@media (max-width:720px){ .pain-grid{grid-template-columns:1fr} }
+
+/* ---------- steps ---------- */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;counter-reset:step}
+.step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;position:relative}
+.step-num{width:32px;height:32px;border-radius:10px;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:900;font-size:15px;margin-bottom:12px}
+.step h3{font-size:18px;margin-bottom:6px}
+.step p{margin:0;font-size:15px;color:var(--ink-2);line-height:1.6}
+@media (max-width:920px){ .steps{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:560px){ .steps{grid-template-columns:1fr} }
+
+/* ---------- differentiators ---------- */
+.diff{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.diff-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:var(--shadow)}
+.diff-card .tag{display:inline-block;font-size:13px;font-weight:800;color:var(--brand);background:#e9f0fa;border-radius:8px;padding:4px 9px;margin-bottom:12px}
+.diff-card h3{font-size:22px;margin-bottom:8px}
+.diff-card p{margin:0 0 14px;color:var(--ink-2);font-size:16px}
+.unit-price{display:flex;gap:10px;margin-top:6px}
+.unit-box{flex:1;background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:14px}
+.unit-box .n{font-size:13px;color:var(--ink-3);font-weight:700}
+.unit-box .p{font-size:24px;font-weight:900;letter-spacing:-0.03em}
+.unit-box .p small{font-size:13px;color:var(--ink-3);font-weight:700}
+.incl-list{margin:0;padding:0;list-style:none}
+.incl-list li{position:relative;padding-left:24px;margin:8px 0;color:var(--ink-2);font-size:16px}
+.incl-list li::before{content:"✓";position:absolute;left:0;top:1px;width:18px;height:18px;border-radius:50%;background:var(--ok-soft);color:var(--ok);font-size:11px;font-weight:900;display:grid;place-items:center}
+@media (max-width:860px){ .diff{grid-template-columns:1fr} }
+
+/* ---------- pricing ---------- */
+.pricing{background:#0f2342;color:#e9eef7}
+.pricing h2{color:#fff}
+.pricing .sec-desc{color:#b9c6da}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:28px}
+.plan{background:#fbfcfe;color:var(--ink);border-radius:20px;padding:26px;position:relative;border:1px solid transparent}
+.plan.featured{border-color:#ffb27a;box-shadow:0 14px 34px rgba(0,0,0,.28)}
+.plan-badge{position:absolute;top:-13px;right:20px;background:var(--accent);color:#fff;font-size:13px;font-weight:800;padding:5px 11px;border-radius:999px}
+.plan h3{font-size:22px;margin-bottom:4px}
+.plan-sub{color:var(--ink-3);font-size:15px;margin:0 0 14px}
+.plan-price{font-size:36px;font-weight:900;letter-spacing:-0.04em;line-height:1.1;margin:0}
+.plan-price small{font-size:15px;font-weight:700;color:var(--ink-3);margin-left:4px;letter-spacing:0}
+.plan-unit{margin:8px 0 18px;font-size:15px;color:var(--ink-2);font-weight:700}
+.plan-unit span{background:#eef2f8;border-radius:8px;padding:3px 8px;margin-right:4px}
+.plan ul{margin:0 0 22px;padding:0;list-style:none;border-top:1px solid var(--line);padding-top:16px}
+.plan ul li{position:relative;padding-left:22px;margin:9px 0;font-size:15.5px;color:var(--ink-2)}
+.plan ul li::before{content:"•";position:absolute;left:4px;color:var(--brand);font-weight:900}
+.plan .btn{width:100%}
+.pricing-note{margin:22px 0 0;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:16px 18px;font-size:15px;color:#dbe4f2;line-height:1.65}
+.pricing-note strong{color:#fff}
+@media (max-width:760px){ .plans{grid-template-columns:1fr} }
+
+/* ---------- table ---------- */
+.table-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow)}
+table{width:100%;border-collapse:collapse;min-width:560px;font-size:15.5px;color:var(--ink);background:#fff}
+th,td{padding:14px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{background:#f3f6fa;font-size:14px;color:var(--ink-2);font-weight:800;white-space:nowrap}
+td{color:var(--ink)}
+tr:last-child td{border-bottom:0}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.table-note{margin:10px 2px 0;font-size:13.5px;color:var(--ink-3)}
+.only-mobile{display:none}
+@media (max-width:600px){ .only-mobile{display:block;margin:8px 2px 0;font-size:13px;color:#a9b8cf} .pricing .only-mobile{color:#a9b8cf} }
+
+/* ---------- samples (replaceable) ---------- */
+.samples{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:22px}
+.sample-card{margin:0;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+.sample-thumb{aspect-ratio:4/3;background:
+  repeating-linear-gradient(135deg,#f2f5f9 0 12px,#e9eef5 12px 24px);
+  display:grid;place-items:center;color:var(--ink-3);font-size:14px;font-weight:700;text-align:center;padding:14px;border-bottom:1px dashed var(--line-2)}
+.sample-thumb img{width:100%;height:100%;object-fit:cover}
+.sample-card figcaption{padding:14px 16px}
+.sample-card figcaption strong{display:block;font-size:16px}
+.sample-card figcaption span{display:block;font-size:13.5px;color:var(--ink-3);margin-top:2px}
+@media (max-width:820px){ .samples{grid-template-columns:1fr} }
+
+/* ---------- consult process ---------- */
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:8px}
+.flow-item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.flow-item .k{font-size:13px;font-weight:800;color:var(--accent)}
+.flow-item strong{display:block;font-size:16.5px;margin:4px 0 4px}
+.flow-item span{display:block;font-size:14.5px;color:var(--ink-2)}
+@media (max-width:860px){ .flow{grid-template-columns:repeat(2,1fr)} }
+@media (max-width:520px){ .flow{grid-template-columns:1fr} }
+
+/* ---------- FAQ ---------- */
+.faq{max-width:820px;margin:0 auto}
+.faq details{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden}
+.faq summary{list-style:none;cursor:pointer;padding:18px 52px 18px 20px;font-weight:800;font-size:16.5px;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:22px;font-weight:600;color:var(--brand);line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq .a{padding:0 20px 18px;color:var(--ink-2);font-size:15.5px;line-height:1.7}
+
+/* ---------- contact form ---------- */
+.contact{background:linear-gradient(180deg,#eef3fa 0%,#ffffff 100%);border-top:1px solid var(--line)}
+.contact-card{max-width:760px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:30px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-size:14.5px;font-weight:800;color:var(--ink)}
+.field label .req{color:var(--accent);margin-left:2px}
+.field .hint{font-size:13px;color:var(--ink-3);font-weight:500}
+.field input[type=text],.field input[type=tel],.field select,.field textarea{
+  width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fbfcfe;
+  border:1.5px solid var(--line-2);border-radius:11px;padding:13px 14px;outline:none;transition:.15s;
+}
+.field textarea{min-height:110px;resize:vertical;line-height:1.6}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--brand-2);background:#fff;box-shadow:0 0 0 3px rgba(30,90,168,.12)}
+.field input.invalid,.field select.invalid,.field textarea.invalid{border-color:#d33;box-shadow:0 0 0 3px rgba(221,51,51,.12)}
+.check-line{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--ink-2);line-height:1.55}
+.check-line input[type=checkbox]{margin-top:4px;width:18px;height:18px;accent-color:var(--brand);flex:0 0 auto}
+.form-micro{margin:14px 0 0;font-size:13px;color:var(--ink-3);line-height:1.55}
+.form-actions{margin-top:18px}
+.form-msg{margin-top:16px;border-radius:12px;padding:14px 16px;font-size:15px;line-height:1.6;display:none}
+.form-msg.show{display:block}
+.form-msg.ok{background:var(--ok-soft);border:1px solid #b9e4d6;color:#0a5c46}
+.form-msg.err{background:#fdeeee;border:1px solid #f4c3c3;color:#96201f}
+.form-msg .t{font-weight:900;display:block;margin-bottom:2px}
+.form-msg .demo{display:block;margin-top:6px;font-size:13px;color:#4b6b62}
+@media (max-width:640px){ .contact-card{padding:22px 18px} .form-grid{grid-template-columns:1fr} }
+
+/* ---------- footer ---------- */
+.site-footer{background:#0f2342;color:#aebbd0;padding:36px 0 90px;font-size:14px;line-height:1.7}
+.site-footer strong{color:#fff}
+.site-footer .foot-links{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:10px}
+.site-footer a:hover{color:#fff}
+/* mobile sticky CTA */
+.mobile-cta{
+  position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;
+  background:rgba(255,255,255,.96);border-top:1px solid var(--line);
+  padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+  box-shadow:0 -8px 24px rgba(19,33,60,.08);
+}
+.mobile-cta .btn{width:100%}
+@media (max-width:760px){ .mobile-cta{display:block} .site-footer{padding-bottom:96px} }
+
+/* ---------- guide cards ---------- */
+.guide-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.guide-card{display:flex;flex-direction:column;gap:8px;background:#fbfcfe;border:1px solid var(--line);border-radius:16px;padding:22px;transition:.15s;box-shadow:var(--shadow)}
+.guide-card:hover{border-color:var(--brand-2);transform:translateY(-2px)}
+.guide-tag{align-self:flex-start;font-size:13px;font-weight:800;color:var(--brand);background:#e9f0fa;border-radius:8px;padding:4px 9px}
+.guide-card strong{font-size:18px;line-height:1.4;letter-spacing:-0.02em}
+.guide-card .guide-desc{font-size:15px;color:var(--ink-2);line-height:1.6}
+.guide-card em{margin-top:auto;font-style:normal;font-weight:800;color:var(--brand);font-size:15px}
+@media (max-width:860px){ .guide-grid{grid-template-columns:1fr} }
+
+/* ---------- form fallback ---------- */
+.fallback-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.fallback-actions .btn{background:#fff}
+</style>
+</head>
+<body>
+<a class="skip" href="#consult-form">상담 신청 폼으로 바로 가기</a>
+
+<!-- ============ 헤더 ============ -->
+<header class="site-header">
+  <div class="container header-in">
+    <a class="brand" href="#top" aria-label="맨 위로">
+      <span class="brand-mark" aria-hidden="true">블</span>
+      <span>블로그 대량 배포</span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="#service">서비스</a>
+      <a href="#difference">차별점</a>
+      <a href="#pricing">가격</a>
+      <a href="#process">작업 흐름</a>
+      <a href="#faq">자주 묻는 질문</a>
+      <a href="#guides">가이드</a>
+    </nav>
+    <a class="header-cta" href="#consult-form" data-cta="header">상담 신청</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ============ 히어로 ============ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <!-- [교체] 히어로 이미지: 한국 업체/사무실 실사 사진으로 배경을 넣고 싶다면 .hero에 style="background-image:..." 대신 아래 .hero-media div에 <img>를 넣으면 됩니다. -->
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">업체 블로그 대량 배포 · 실행사 직영</p>
+        <h1 id="hero-title">블로그 대량 배포,<br>실행사가 직접 돌립니다.</h1>
+        <p class="lead">
+          <strong>200건 120만 원 · 1,000건 300만 원</strong> (부가세 별도).<br>
+          중간 대행 없이 직접 발행해서 건당 단가를 낮췄고,<br>
+          <strong>업체 전용 상세페이지 제작이 기본 포함</strong>입니다.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#consult-form" data-cta="hero">상담 신청하기</a>
+          <a class="btn btn-ghost" href="#pricing">가격표 보기</a>
+        </div>
+        <p class="hero-note">상담 후 정식 회사 카드결제로 진행하며, 세금계산서 발행이 가능합니다.</p>
+      </div>
+
+      <aside class="hero-card" aria-label="핵심 요약">
+        <h2>숫자로 먼저 보기</h2>
+        <div class="stat-row">
+          <span class="stat-label">200건</span>
+          <span class="stat-value">1,200,000원 <small>부가세 별도</small></span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">1,000건</span>
+          <span class="stat-value">3,000,000원 <small>부가세 별도</small></span>
+        </div>
+        <div class="stat-row">
+          <span class="stat-label">건당 단가</span>
+          <span class="stat-value">6,000원 / 3,000원</span>
+        </div>
+        <div class="highlight-line">업체 전용 상세페이지 제작<br>두 플랜 모두 기본 포함</div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ 신뢰 3줄 ============ -->
+  <section class="trust tight" aria-label="핵심 안내">
+    <div class="container trust-grid">
+      <div class="trust-item">
+        <div class="trust-ico" aria-hidden="true">1</div>
+        <div><strong>실행사가 직접</strong><span>키워드 정리부터 원고·발행·리포트까지 한 곳에서 진행합니다.</span></div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-ico" aria-hidden="true">2</div>
+        <div><strong>업체 전용 상세페이지 기본 포함</strong><span>200건·1,000건 어느 쪽을 골라도 함께 제작합니다.</span></div>
+      </div>
+      <div class="trust-item">
+        <div class="trust-ico" aria-hidden="true">3</div>
+        <div><strong>상담 후 회사 카드결제</strong><span>세금계산서 발행 가능. 상담에서 범위와 일정을 먼저 확정합니다.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 문제 공감 ============ -->
+  <section id="service" aria-labelledby="pain-title">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">이런 고민 있으셨죠?</p>
+        <h2 id="pain-title">가게는 있는데, 검색에 안 보입니다.</h2>
+        <p class="sec-desc">블로그를 해야 하는 건 아는데, 매일 글 쓸 시간이 없고 어떻게 써야 할지도 막막할 때가 많습니다.</p>
+      </div>
+      <div class="pain-grid">
+        <div class="pain-item">블로그를 새로 시작했는데 첫 글부터 막막하다.</div>
+        <div class="pain-item">가게·상품은 있는데 검색하면 우리 업체가 잘 안 나온다.</div>
+        <div class="pain-item">홈페이지는 있는데 고객에게 보여줄 상세페이지가 따로 없다.</div>
+        <div class="pain-item">대행을 맡기자니 중간 단계가 많아 단가가 부담스럽다.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 서비스 ============ -->
+  <section class="tight" aria-labelledby="what-title" style="padding-top:0">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">무엇을 해드리나요</p>
+        <h2 id="what-title">키워드 정리부터 발행 리포트까지, 네 단계</h2>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <div class="step-num" aria-hidden="true">1</div>
+          <h3>키워드 수렴</h3>
+          <p>업체 소개·업종·지역·대표 상품을 정리하고, 검색 키워드 후보를 핵심 키워드 세트로 좁힙니다.</p>
+        </article>
+        <article class="step">
+          <div class="step-num" aria-hidden="true">2</div>
+          <h3>원고 작성</h3>
+          <p>키워드에 맞춰 고객이 궁금해할 내용 중심으로 씁니다. 업체가 어떤 문제를 어떻게 해결하는지 읽히게 씁니다.</p>
+        </article>
+        <article class="step">
+          <div class="step-num" aria-hidden="true">3</div>
+          <h3>발행</h3>
+          <p>약속한 건수만큼 블로그에 발행합니다. 발행 전에 원고 방향을 한 번 확인합니다.</p>
+        </article>
+        <article class="step">
+          <div class="step-num" aria-hidden="true">4</div>
+          <h3>리포트</h3>
+          <p>발행한 글 목록과 건수를 정리해 전달합니다. 다음 달에 무엇을 더 채울지도 함께 봅니다.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 차별점 ============ -->
+  <section id="difference" aria-labelledby="diff-title">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">왜 여기여야 할까</p>
+        <h2 id="diff-title">다른 점은 두 가지입니다</h2>
+        <p class="sec-desc">화려한 말 대신 구조로 보여드립니다. 실행 방식과 기본 포함 범위입니다.</p>
+      </div>
+      <div class="diff">
+        <article class="diff-card">
+          <span class="tag">차별점 1</span>
+          <h3>중간 대행 없이 실행사가 직접</h3>
+          <p>기획만 하고 다른 곳에 넘기는 중간 대행이 아니라, 실행사가 직접 원고를 쓰고 발행합니다. 중간 단계가 없으니 건당 단가를 낮게 잡았습니다.</p>
+          <div class="unit-price">
+            <div class="unit-box">
+              <div class="n">200건 기준</div>
+              <div class="p">6,000원 <small>/건</small></div>
+            </div>
+            <div class="unit-box">
+              <div class="n">1,000건 기준</div>
+              <div class="p">3,000원 <small>/건</small></div>
+            </div>
+          </div>
+        </article>
+        <article class="diff-card">
+          <span class="tag">차별점 2</span>
+          <h3>업체 전용 상세페이지 제작 기본 포함</h3>
+          <p>200건과 1,000건 두 플랜 모두에 업체 전용 상세페이지 제작이 기본으로 들어갑니다. 블로그만 뿌리고 끝내지 않고, 문의가 들어올 곳까지 함께 만듭니다.</p>
+          <ul class="incl-list">
+            <li>업체 소개와 서비스(상품) 안내 구성</li>
+            <li>고객이 문의를 남길 수 있는 흐름까지</li>
+            <li>세부 구성은 착수 전에 업체 정보를 받아 확정</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 가격 ============ -->
+  <section id="pricing" class="pricing" aria-labelledby="pricing-title">
+    <div class="container">
+      <div class="sec-head center">
+        <p class="eyebrow" style="background:rgba(255,255,255,.14);color:#dbe8ff">가격</p>
+        <h2 id="pricing-title">두 가지 플랜, 둘 다 상세페이지 포함</h2>
+        <p class="sec-desc">표시 금액은 <strong style="color:#fff">부가세 별도</strong>입니다. 결제는 상담 후 정식 회사 카드결제로 진행하며, 세금계산서 발행이 가능합니다.</p>
+      </div>
+
+      <div class="plans">
+        <!-- 200건 -->
+        <article class="plan">
+          <h3>200건</h3>
+          <p class="plan-sub">처음 시작하거나 반응을 보며 늘려갈 때</p>
+          <p class="plan-price">1,200,000원 <small>부가세 별도</small></p>
+          <p class="plan-unit"><span>건당 6,000원</span></p>
+          <ul>
+            <li>원고 작성 + 블로그 발행 200건</li>
+            <li>키워드 수렴과 발행 리포트</li>
+            <li>발행 전 원고 방향 확인 1회</li>
+            <li><strong>업체 전용 상세페이지 제작 기본 포함</strong></li>
+          </ul>
+          <a class="btn btn-ghost" href="#consult-form" data-cta="plan200" data-plan="plan200">200건으로 상담하기</a>
+        </article>
+
+        <!-- 1,000건 -->
+        <article class="plan featured">
+          <span class="plan-badge">건당 단가 절반</span>
+          <h3>1,000건</h3>
+          <p class="plan-sub">같은 내용을 더 많이 쌓아 검색 노출을 넓힐 때</p>
+          <p class="plan-price">3,000,000원 <small>부가세 별도</small></p>
+          <p class="plan-unit"><span>건당 3,000원</span><span>200건 대비 50%</span></p>
+          <ul>
+            <li>원고 작성 + 블로그 발행 1,000건</li>
+            <li>키워드 수렴과 발행 리포트</li>
+            <li>발행 전 원고 방향 확인 1회</li>
+            <li><strong>업체 전용 상세페이지 제작 기본 포함</strong></li>
+          </ul>
+          <a class="btn btn-primary" href="#consult-form" data-cta="plan1000" data-plan="plan1000">1,000건으로 상담하기</a>
+        </article>
+      </div>
+
+      <p class="only-mobile">표는 좌우로 넘겨서 볼 수 있어요 →</p>
+      <div class="table-wrap" style="margin-top:22px" role="region" aria-label="플랜 비교표" tabindex="0">
+        <table>
+          <caption class="sr-only" style="position:absolute;left:-9999px">플랜 비교표</caption>
+          <thead>
+            <tr>
+              <th scope="col">구분</th>
+              <th scope="col" class="num">200건</th>
+              <th scope="col" class="num">1,000건</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>금액(부가세 별도)</td><td class="num">1,200,000원</td><td class="num">3,000,000원</td></tr>
+            <tr><td>건당 단가</td><td class="num">6,000원</td><td class="num">3,000원</td></tr>
+            <tr><td>원고 작성·발행</td><td class="num">200건</td><td class="num">1,000건</td></tr>
+            <tr><td>업체 전용 상세페이지 제작</td><td class="num">기본 포함</td><td class="num">기본 포함</td></tr>
+            <tr><td>발행 리포트</td><td class="num">포함</td><td class="num">포함</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="table-note" style="color:#a9b8cf">* 작업 기간과 세부 범위는 업종·건수에 맞춰 상담에서 확정합니다. 표시 금액은 부가세 별도입니다.</p>
+    </div>
+  </section>
+
+  <!-- ============ 샘플 / 포트폴리오 (교체용) ============ -->
+  <section id="samples" aria-labelledby="samples-title">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">업체 전용 상세페이지 샘플</p>
+        <h2 id="samples-title">이런 상세페이지를 만들어 드립니다</h2>
+        <p class="sec-desc">아래 자리는 회사 상세페이지 샘플 이미지로 교체하는 영역입니다. (대표님 샘플 이미지가 오면 그대로 넣으면 됩니다.)</p>
+      </div>
+      <div class="samples">
+        <!-- [교체] 샘플 1 : .sample-thumb 안의 글자를 지우고 <img src="images/sample-1.jpg" alt="업체 전용 상세페이지 샘플 1"> 로 바꾸세요 -->
+        <figure class="sample-card">
+          <div class="sample-thumb">샘플 이미지 자리<br>[교체] 샘플 1</div>
+          <figcaption><strong>업체 소개형</strong><span>업체 특징과 강점을 앞세운 구성</span></figcaption>
+        </figure>
+        <!-- [교체] 샘플 2 -->
+        <figure class="sample-card">
+          <div class="sample-thumb">샘플 이미지 자리<br>[교체] 샘플 2</div>
+          <figcaption><strong>상품·서비스 안내형</strong><span>가격, 구성, 이용 흐름을 정리한 구성</span></figcaption>
+        </figure>
+        <!-- [교체] 샘플 3 -->
+        <figure class="sample-card">
+          <div class="sample-thumb">샘플 이미지 자리<br>[교체] 샘플 3</div>
+          <figcaption><strong>문의 유도형</strong><span>상담 신청 버튼까지 이어지는 구성</span></figcaption>
+        </figure>
+      </div>
+      <p class="table-note">* 실제 샘플 이미지는 고객사 로고·연락처·업체명이 보이지 않게 가려서 넣어 주세요.</p>
+    </div>
+  </section>
+
+  <!-- ============ 작업 흐름 → 상담·결제 흐름 ============ -->
+  <section id="process" class="tight" aria-labelledby="process-title" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">상담부터 결제까지</p>
+        <h2 id="process-title">상담 먼저, 결제는 그다음입니다</h2>
+        <p class="sec-desc">바로 결제하는 구조가 아닙니다. 업종과 원하는 방향을 확인한 뒤 범위와 일정을 정리해 드리고, 그때 회사 카드결제로 진행합니다.</p>
+      </div>
+      <div class="flow">
+        <div class="flow-item"><span class="k">STEP 1</span><strong>상담 신청</strong><span>아래 간편 상담 신청 폼에 업체 정보와 희망 플랜을 남겨 주세요.</span></div>
+        <div class="flow-item"><span class="k">STEP 2</span><strong>내용 확인·안내</strong><span>업종, 키워드 방향, 일정과 범위를 확인해서 안내드립니다.</span></div>
+        <div class="flow-item"><span class="k">STEP 3</span><strong>회사 카드결제</strong><span>범위 확정 후 정식 회사 카드결제로 진행합니다. 세금계산서 발행 가능.</span></div>
+        <div class="flow-item"><span class="k">STEP 4</span><strong>작업 시작</strong><span>키워드 수렴 → 원고 → 발행 → 리포트 순서로 진행합니다.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="sec-head center">
+        <p class="eyebrow">자주 묻는 질문</p>
+        <h2 id="faq-title">상담 전에 많이 묻는 것들</h2>
+      </div>
+      <div class="faq">
+        <details open>
+          <summary>어떤 업체에 맞나요?</summary>
+          <div class="a">네이버 블로그 검색으로 고객이 우리 업체를 찾아오길 원하는 곳이면 대부분 맞습니다. 병의원, 미용실, 학원, 부동산, 식당, 쇼핑몰처럼 지역·업종 키워드가 중요한 업체에 특히 잘 맞습니다. 불법·선정적인 업종은 진행하지 않습니다.</div>
+        </details>
+        <details>
+          <summary>키워드와 원고는 어떻게 정해지나요?</summary>
+          <div class="a">업체 정보를 받아 키워드 후보를 모으고, 실제로 쓸 핵심 키워드 세트로 좁혀서 먼저 공유드립니다. 원고는 그 키워드에 맞춰 쓰고, 발행 전에 방향을 한 번 확인합니다.</div>
+        </details>
+        <details>
+          <summary>검색에서 잘 보이나요? 순위를 약속해 주나요?</summary>
+          <div class="a">순위를 약속드리지는 않습니다. 검색 결과는 키워드 경쟁도, 업종, 블로그 상태에 따라 달라집니다. 대신 약속한 건수만큼 발행하고, 발행한 글 목록을 리포트로 정리해 드립니다. 검색 첫 화면을 누구나 장담한다면 그 말은 한 번쯤 의심해 보셔도 좋습니다.</div>
+        </details>
+        <details>
+          <summary>업체 전용 상세페이지도 정말 포함인가요?</summary>
+          <div class="a">네. 200건과 1,000건 두 플랜 모두에 업체 전용 상세페이지 제작이 기본 포함입니다. 업체 소개와 서비스 안내, 문의 흐름까지 업체에 맞게 구성합니다. 세부 구성은 착수 전에 받은 정보를 바탕으로 정합니다.</div>
+        </details>
+        <details>
+          <summary>결제는 어떻게 하나요? 세금계산서도 되나요?</summary>
+          <div class="a">상담으로 범위와 일정을 확정한 뒤 정식 회사 카드결제로 진행합니다. 세금계산서 발행이 가능합니다. 표시 금액은 부가세 별도입니다.</div>
+        </details>
+        <details>
+          <summary>작업 중간에 취소하면 어떻게 되나요?</summary>
+          <div class="a">발행을 시작하기 전에는 전액 취소·환불이 가능합니다. 발행이 시작된 뒤에는 이미 발행한 건을 빼고 남은 건에 대해 취소·환불을 협의할 수 있습니다. 상담 때 취소 기준을 함께 안내드립니다.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 가이드 3편 ============ -->
+  <section id="guides" aria-labelledby="guides-title" style="background:#fff;border-top:1px solid var(--line)">
+    <div class="container">
+      <div class="sec-head">
+        <p class="eyebrow">사장님을 위한 가이드</p>
+        <h2 id="guides-title">결정 전에 읽어 볼 글 3편</h2>
+        <p class="sec-desc">비용 구조, 상세페이지, 업종별 전략을 과장 없이 표로 정리했습니다. 읽고 나서 상담으로 이어지셔도 좋습니다.</p>
+      </div>
+      <div class="guide-grid">
+        <a class="guide-card" href="cost-guide.html">
+          <span class="guide-tag">비용 가이드</span>
+          <strong>블로그 대량배포 200건·1,000건 비용 총정리</strong>
+          <span class="guide-desc">건당 단가가 왜 달라지는지, 실행사와 대행사의 비용 구조 차이까지.</span>
+          <em>글 읽기 →</em>
+        </a>
+        <a class="guide-card" href="detail-page.html">
+          <span class="guide-tag">상세페이지</span>
+          <strong>상세페이지가 왜 대량배포 효율을 좌우할까</strong>
+          <span class="guide-desc">블로그 유입이 상담으로 이어지는 마지막 한 칸과 기본 포함 기준.</span>
+          <em>글 읽기 →</em>
+        </a>
+        <a class="guide-card" href="local-marketing.html">
+          <span class="guide-tag">업종별 비교</span>
+          <strong>체험단 5명 vs 지역 키워드 대량배포</strong>
+          <span class="guide-desc">병원·필라테스·인테리어, 업종마다 맞는 조합을 표로 비교했습니다.</span>
+          <em>글 읽기 →</em>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 상담 신청 폼 ============ -->
+  <section id="consult" class="contact" aria-labelledby="consult-title">
+    <div class="container">
+      <div class="sec-head center">
+        <p class="eyebrow">간편 상담 신청</p>
+        <h2 id="consult-title">몇 가지만 남겨 주시면 안내드립니다</h2>
+        <p class="sec-desc">부담 없이 남겨 주세요. 상담은 무료이고, 내용을 확인한 뒤 범위와 일정을 정리해 안내드립니다.</p>
+      </div>
+
+      <!--
+        상담 폼
+        - FormSubmit AJAX(https://formsubmit.co/ajax/yeko7@naver.com)로 전송합니다.
+          첫 제출 시 yeko7@naver.com 으로 인증 메일이 1회 발송되고, 메일의 버튼을 누르면 활성화됩니다.
+        - FORM_ENDPOINT를 비우면 데모 모드(전송 없이 안내만 표시)로 동작합니다.
+      -->
+      <div class="contact-card">
+        <form id="consult-form" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="f-name">업체명 또는 성함 <span class="req" aria-hidden="true">*</span></label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required placeholder="예) 행복미용실 / 김대표">
+            </div>
+            <div class="field">
+              <label for="f-phone">연락처 <span class="req" aria-hidden="true">*</span></label>
+              <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required placeholder="010-0000-0000">
+            </div>
+            <div class="field">
+              <label for="f-industry">업종 <span class="hint">(선택)</span></label>
+              <input id="f-industry" name="industry" type="text" placeholder="예) 미용실, 병의원, 학원, 쇼핑몰">
+            </div>
+            <div class="field">
+              <label for="f-blog">현재 블로그 유무 <span class="hint">(선택)</span></label>
+              <select id="f-blog" name="blog">
+                <option value="">선택해 주세요</option>
+                <option value="운영 중">운영 중</option>
+                <option value="없음">없음</option>
+                <option value="준비 중">준비 중</option>
+                <option value="잘 모르겠음">잘 모르겠음</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="f-plan">희망 플랜</label>
+              <select id="f-plan" name="plan">
+                <option value="상담 후 결정" selected>상담 후 결정</option>
+                <option value="200건 (1,200,000원 · 부가세 별도)">200건 · 1,200,000원 (부가세 별도, 건당 6,000원)</option>
+                <option value="1,000건 (3,000,000원 · 부가세 별도)">1,000건 · 3,000,000원 (부가세 별도, 건당 3,000원)</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="f-message">간단한 문의사항 <span class="hint">(선택)</span></label>
+              <textarea id="f-message" name="message" placeholder="예) 지역은 인천이고, 미용실 키워드로 200건 진행하고 싶습니다. 상세페이지도 같이 부탁드려요."></textarea>
+            </div>
+            <div class="field full">
+              <label class="check-line" for="f-consent">
+                <input id="f-consent" name="consent" type="checkbox" required>
+                <span>입력한 정보는 상담 목적으로만 사용하고, 상담이 끝나면 파기하는 것에 동의합니다. <span class="req" aria-hidden="true">*</span></span>
+              </label>
+            </div>
+            <!-- 스팸 방지용 허니팟: 화면에 안 보이는 칸. 사람은 비워 두고, 봇만 채웁니다. -->
+            <div class="field full" aria-hidden="true" style="position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden">
+              <label for="f-website">웹사이트</label>
+              <input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off">
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-primary btn-block" type="submit" id="submit-btn">상담 신청 보내기</button>
+          </div>
+          <p class="form-micro">* 표시는 필수 입력입니다. 이 페이지는 상담 접수만 받으며, 결제는 상담 후 회사 카드결제로 진행합니다.</p>
+
+          <div id="form-msg" class="form-msg" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ 푸터 ============ -->
+<footer class="site-footer">
+  <div class="container">
+    <div class="foot-links">
+      <a href="#service">서비스</a>
+      <a href="#pricing">가격</a>
+      <a href="#faq">자주 묻는 질문</a>
+      <a href="cost-guide.html">비용 총정리</a>
+      <a href="detail-page.html">상세페이지 기준</a>
+      <a href="local-marketing.html">업종별 비교</a>
+      <a href="#consult-form">상담 신청</a>
+    </div>
+    <!-- [교체] 회사 정보: 실제 상호·대표자·사업자등록번호·주소·연락처가 확인되면 아래 두 문단을 회사 정보로 교체해 주세요. (임의 정보를 지어 넣지 않은 자리입니다.) -->
+    <p><strong>블로그 대량 배포</strong> · 상담 접수 후 범위·일정 확정 · 상담 후 회사 카드결제 · 세금계산서 발행 가능</p>
+    <p>문의는 상담 신청 폼으로 접수해 주세요.</p>
+    <p>본 페이지의 금액은 모두 부가세 별도 기준입니다. © 2026 블로그 대량 배포. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- 모바일 하단 고정 CTA -->
+<div class="mobile-cta" aria-hidden="false">
+  <a class="btn btn-primary" href="#consult-form" data-cta="mobile">상담 신청하기 · 200건 120만 원~</a>
+</div>
+
+<script>
+/* ============================================================
+   [설정] 상담 폼 수신처 — FormSubmit (가입 불필요)
+   ------------------------------------------------------------
+   · 엔드포인트: https://formsubmit.co/ajax/yeko7@naver.com
+     (https://formsubmit.co/yeko7@naver.com 으로 들어오는 상담을 AJAX로 전송)
+   · 첫 제출 때 yeko7@naver.com 으로 FormSubmit 인증 메일이 1회 발송됩니다.
+     메일의 인증 버튼을 한 번 누르면 그다음부터 정상 수신됩니다.
+   · FORM_ENDPOINT 를 비우면 데모 모드(전송 없이 안내만 표시)로 동작합니다.
+   ============================================================ */
+const FORM_ENDPOINT = "https://formsubmit.co/ajax/yeko7@naver.com";
+const CONTACT_EMAIL = "yeko7@naver.com";
+
+(function(){
+  const form = document.getElementById('consult-form');
+  const msg = document.getElementById('form-msg');
+  const submitBtn = document.getElementById('submit-btn');
+  const planSelect = document.getElementById('f-plan');
+
+  /* ---- CTA 클릭 시: 플랜 미리 선택 + 상담 폼으로 부드럽게 이동 ---- */
+  document.querySelectorAll('[data-cta]').forEach(function(el){
+    el.addEventListener('click', function(){
+      const plan = el.getAttribute('data-plan');
+      if (plan === 'plan200') { planSelect.selectedIndex = 1; }
+      if (plan === 'plan1000') { planSelect.selectedIndex = 2; }
+      // 기본 앵커 이동(부드러운 스크롤)은 CSS scroll-behavior로 처리.
+      // 폼 안의 첫 입력칸으로 포커스를 넘겨 바로 입력할 수 있게 합니다.
+      setTimeout(function(){ document.getElementById('f-name').focus({preventScroll:true}); }, 550);
+    });
+  });
+
+  function showMsg(type, title, body, extra){
+    msg.className = 'form-msg show ' + type;
+    msg.innerHTML = '';
+    const t = document.createElement('span'); t.className = 't'; t.textContent = title; msg.appendChild(t);
+    const b = document.createElement('span'); b.textContent = body; msg.appendChild(b);
+    if (extra){ const e = document.createElement('span'); e.className = 'demo'; e.textContent = extra; msg.appendChild(e); }
+    msg.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+
+  function buildSummary(d){
+    return [
+      '[블로그 대량배포 상담 신청]',
+      '업체명/성함: ' + d.name,
+      '연락처: ' + d.phone,
+      '업종: ' + (d.industry || '-'),
+      '현재 블로그: ' + (d.blog || '-'),
+      '희망 건수: ' + d.plan,
+      '문의사항: ' + (d.message || '-')
+    ].join('\n');
+  }
+
+  function copyText(text){
+    if (navigator.clipboard && window.isSecureContext){
+      return navigator.clipboard.writeText(text);
+    }
+    return new Promise(function(resolve, reject){
+      try{
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.setAttribute('readonly','');
+        ta.style.position = 'fixed'; ta.style.left = '-9999px';
+        document.body.appendChild(ta); ta.select();
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        ok ? resolve() : reject(new Error('copy failed'));
+      }catch(err){ reject(err); }
+    });
+  }
+
+  /* 전송 실패: 입력값은 그대로 두고 '작성 내용 복사' + '메일로 대신 보내기' 안내 */
+  function showFallback(data){
+    msg.className = 'form-msg show err';
+    msg.innerHTML = '';
+    const t = document.createElement('span'); t.className = 't';
+    t.textContent = '지금은 전송이 되지 않았습니다.';
+    msg.appendChild(t);
+    const b = document.createElement('span');
+    b.textContent = '작성하신 내용은 그대로 남아 있습니다. 잠시 후 다시 시도하거나, 아래 버튼으로 내용을 복사해 문자·카카오톡으로 보내 주세요.';
+    msg.appendChild(b);
+
+    const actions = document.createElement('div'); actions.className = 'fallback-actions';
+    const copyBtn = document.createElement('button');
+    copyBtn.type = 'button'; copyBtn.className = 'btn btn-sm btn-ghost'; copyBtn.textContent = '작성 내용 복사';
+    copyBtn.addEventListener('click', function(){
+      copyText(buildSummary(data)).then(function(){
+        copyBtn.textContent = '복사됨 ✓';
+      }).catch(function(){
+        copyBtn.textContent = '복사가 안 되면 직접 선택해 주세요';
+      });
+    });
+    const mail = document.createElement('a');
+    mail.className = 'btn btn-sm btn-ghost';
+    mail.href = 'mailto:' + CONTACT_EMAIL
+      + '?subject=' + encodeURIComponent('[블로그 대량배포 상담] ' + data.name)
+      + '&body=' + encodeURIComponent(buildSummary(data));
+    mail.textContent = '메일로 대신 보내기';
+    actions.appendChild(copyBtn);
+    actions.appendChild(mail);
+    msg.appendChild(actions);
+
+    const e = document.createElement('span'); e.className = 'demo';
+    e.textContent = '대체 수신: ' + CONTACT_EMAIL;
+    msg.appendChild(e);
+    msg.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+
+  function validate(){
+    const nameEl = document.getElementById('f-name');
+    const phoneEl = document.getElementById('f-phone');
+    const consentEl = document.getElementById('f-consent');
+    [nameEl, phoneEl, consentEl].forEach(function(el){ el.classList.remove('invalid'); });
+
+    if (!nameEl.value.trim()){
+      nameEl.classList.add('invalid'); nameEl.focus();
+      showMsg('err', '꼭 필요한 항목이 비어 있어요.', '업체명(또는 성함), 연락처, 개인정보 수집 동의 세 가지는 꼭 입력해 주세요.');
+      return false;
+    }
+    const digits = phoneEl.value.replace(/[^0-9]/g,'');
+    if (digits.length < 9 || digits.length > 11){
+      phoneEl.classList.add('invalid'); phoneEl.focus();
+      showMsg('err', '연락처를 다시 확인해 주세요.', '휴대폰 번호 9~11자리로 입력해 주세요. (예: 010-0000-0000)');
+      return false;
+    }
+    if (!consentEl.checked){
+      consentEl.classList.add('invalid'); consentEl.focus();
+      showMsg('err', '꼭 필요한 항목이 비어 있어요.', '업체명(또는 성함), 연락처, 개인정보 수집 동의 세 가지는 꼭 입력해 주세요.');
+      return false;
+    }
+    return true;
+  }
+
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    if (document.getElementById('f-website').value !== ''){ return; } // 봇으로 판단: 조용히 중단
+    if (!validate()) return;
+
+    const data = {
+      name: document.getElementById('f-name').value.trim(),
+      phone: document.getElementById('f-phone').value.trim(),
+      industry: document.getElementById('f-industry').value.trim(),
+      blog: document.getElementById('f-blog').value,
+      plan: document.getElementById('f-plan').value,
+      message: document.getElementById('f-message').value.trim(),
+      consent: document.getElementById('f-consent').checked ? '동의' : '미동의',
+      source: 'blog-marketing'
+    };
+
+    /* ---- 데모 모드: FORM_ENDPOINT가 비어 있을 때만 ---- */
+    if (!FORM_ENDPOINT){
+      showMsg(
+        'ok',
+        data.name + '님, 상담 신청이 접수되었습니다. (데모)',
+        '희망 건수: ' + data.plan + ' · 남겨주신 연락처로 담당자가 연락드립니다.',
+        '지금은 데모 모드라 실제로 전송되지 않았습니다.'
+      );
+      form.reset();
+      return;
+    }
+
+    /* ---- FormSubmit AJAX 전송 ---- */
+    const payload = {
+      '업체명/성함': data.name,
+      '연락처': data.phone,
+      '업종': data.industry || '-',
+      '현재 블로그': data.blog || '-',
+      '희망 건수': data.plan,
+      '문의사항': data.message || '-',
+      '개인정보 동의': data.consent,
+      '유입 경로': data.source,
+      _subject: '[블로그 대량배포 상담] ' + data.name + ' · ' + data.plan,
+      _template: 'table',
+      _captcha: 'false'
+    };
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = '보내는 중...';
+
+    const controller = ('AbortController' in window) ? new AbortController() : null;
+    const timer = controller ? setTimeout(function(){ controller.abort(); }, 15000) : null;
+
+    fetch(FORM_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload),
+      signal: controller ? controller.signal : undefined
+    })
+    .then(function(res){
+      return res.text().then(function(txt){
+        let json = null;
+        try { json = JSON.parse(txt); } catch(e){}
+        if (!res.ok || (json && String(json.success) === 'false')){
+          throw new Error((json && json.message) || ('HTTP ' + res.status));
+        }
+        return json;
+      });
+    })
+    .then(function(){
+      showMsg(
+        'ok',
+        data.name + '님, 상담 신청이 접수되었습니다.',
+        '희망 건수: ' + data.plan + ' · 남겨주신 연락처로 담당자가 연락드립니다.',
+        ''
+      );
+      form.reset();
+    })
+    .catch(function(){
+      showFallback(data);
+    })
+    .finally(function(){
+      if (timer) clearTimeout(timer);
+      submitBtn.disabled = false;
+      submitBtn.textContent = '상담 신청 보내기';
+    });
+  });
+})();
+</script>
+</body>
+</html>

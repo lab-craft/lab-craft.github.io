@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://lab-craft.github.io/money-tools/sitemap.xml
+Sitemap: https://lab-craft.github.io/life-tools/sitemap.xml
+Sitemap: https://lab-craft.github.io/blog-marketing/sitemap.xml
