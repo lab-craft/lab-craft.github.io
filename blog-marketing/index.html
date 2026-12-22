@@ -293,8 +293,9 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 @media (max-width:860px){ .guide-grid{grid-template-columns:1fr} }
 
 /* ---------- form fallback ---------- */
-.fallback-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.fallback-actions .btn{background:#fff}
+.form-alt{margin:8px 0 0;font-size:13.5px;color:var(--ink-3);line-height:1.6}
+.link-btn{display:inline;background:none;border:0;padding:0;color:var(--brand);font:inherit;font-weight:700;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.link-btn:hover{color:var(--brand-2)}
 </style>
 </head>
 <body>
@@ -712,6 +713,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
             <button class="btn btn-primary btn-block" type="submit" id="submit-btn">상담 신청 보내기</button>
           </div>
           <p class="form-micro">* 표시는 필수 입력입니다. 이 페이지는 상담 접수만 받으며, 결제는 상담 후 회사 카드결제로 진행합니다.</p>
+          <p class="form-alt">전송이 되지 않나요? <button type="button" class="link-btn" id="copy-fallback">작성 내용 복사</button> · <a class="link-btn" id="mail-fallback" href="mailto:yeko7@naver.com">메일로 대신 보내기 (yeko7@naver.com)</a></p>
 
           <div id="form-msg" class="form-msg" role="status" aria-live="polite"></div>
         </form>
@@ -749,13 +751,16 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 /* ============================================================
    [설정] 상담 폼 수신처 — FormSubmit (가입 불필요)
    ------------------------------------------------------------
-   · 엔드포인트: https://formsubmit.co/ajax/yeko7@naver.com
-     (https://formsubmit.co/yeko7@naver.com 으로 들어오는 상담을 AJAX로 전송)
+   · 1차: AJAX  https://formsubmit.co/ajax/yeko7@naver.com  (JSON fetch)
+   · 2차: 위 전송이 막히면(브라우저 보안정책·일시 오류 등) 자동으로
+          일반 폼 POST  https://formsubmit.co/yeko7@naver.com  으로 전송하고
+          ?sent=1 로 돌아와 접수 완료 안내를 보여 줍니다.
    · 첫 제출 때 yeko7@naver.com 으로 FormSubmit 인증 메일이 1회 발송됩니다.
      메일의 인증 버튼을 한 번 누르면 그다음부터 정상 수신됩니다.
    · FORM_ENDPOINT 를 비우면 데모 모드(전송 없이 안내만 표시)로 동작합니다.
    ============================================================ */
 const FORM_ENDPOINT = "https://formsubmit.co/ajax/yeko7@naver.com";
+const FORM_POST_URL = "https://formsubmit.co/yeko7@naver.com";
 const CONTACT_EMAIL = "yeko7@naver.com";
 
 (function(){
@@ -770,8 +775,6 @@ const CONTACT_EMAIL = "yeko7@naver.com";
       const plan = el.getAttribute('data-plan');
       if (plan === 'plan200') { planSelect.selectedIndex = 1; }
       if (plan === 'plan1000') { planSelect.selectedIndex = 2; }
-      // 기본 앵커 이동(부드러운 스크롤)은 CSS scroll-behavior로 처리.
-      // 폼 안의 첫 입력칸으로 포커스를 넘겨 바로 입력할 수 있게 합니다.
       setTimeout(function(){ document.getElementById('f-name').focus({preventScroll:true}); }, 550);
     });
   });
@@ -783,6 +786,19 @@ const CONTACT_EMAIL = "yeko7@naver.com";
     const b = document.createElement('span'); b.textContent = body; msg.appendChild(b);
     if (extra){ const e = document.createElement('span'); e.className = 'demo'; e.textContent = extra; msg.appendChild(e); }
     msg.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+
+  function readForm(){
+    return {
+      name: document.getElementById('f-name').value.trim(),
+      phone: document.getElementById('f-phone').value.trim(),
+      industry: document.getElementById('f-industry').value.trim(),
+      blog: document.getElementById('f-blog').value,
+      plan: document.getElementById('f-plan').value,
+      message: document.getElementById('f-message').value.trim(),
+      consent: document.getElementById('f-consent').checked ? '동의' : '미동의',
+      source: 'blog-marketing'
+    };
   }
 
   function buildSummary(d){
@@ -814,41 +830,36 @@ const CONTACT_EMAIL = "yeko7@naver.com";
     });
   }
 
-  /* 전송 실패: 입력값은 그대로 두고 '작성 내용 복사' + '메일로 대신 보내기' 안내 */
-  function showFallback(data){
-    msg.className = 'form-msg show err';
-    msg.innerHTML = '';
-    const t = document.createElement('span'); t.className = 't';
-    t.textContent = '지금은 전송이 되지 않았습니다.';
-    msg.appendChild(t);
-    const b = document.createElement('span');
-    b.textContent = '작성하신 내용은 그대로 남아 있습니다. 잠시 후 다시 시도하거나, 아래 버튼으로 내용을 복사해 문자·카카오톡으로 보내 주세요.';
-    msg.appendChild(b);
-
-    const actions = document.createElement('div'); actions.className = 'fallback-actions';
-    const copyBtn = document.createElement('button');
-    copyBtn.type = 'button'; copyBtn.className = 'btn btn-sm btn-ghost'; copyBtn.textContent = '작성 내용 복사';
-    copyBtn.addEventListener('click', function(){
-      copyText(buildSummary(data)).then(function(){
-        copyBtn.textContent = '복사됨 ✓';
-      }).catch(function(){
-        copyBtn.textContent = '복사가 안 되면 직접 선택해 주세요';
-      });
+  /* ---- 2차 전송: 일반 폼 POST (AJAX가 막혔을 때 자동 사용) ---- */
+  function postNativeFallback(d){
+    const fields = {
+      '업체명/성함': d.name,
+      '연락처': d.phone,
+      '업종': d.industry || '-',
+      '현재 블로그': d.blog || '-',
+      '희망 건수': d.plan,
+      '문의사항': d.message || '-',
+      '개인정보 동의': d.consent,
+      '유입 경로': d.source,
+      _subject: '[블로그 대량배포 상담] ' + d.name + ' · ' + d.plan,
+      _template: 'table',
+      _captcha: 'false',
+      _honey: '',
+      _next: location.origin + location.pathname + '?sent=1#consult'
+    };
+    const f = document.createElement('form');
+    f.method = 'POST';
+    f.action = FORM_POST_URL;
+    f.acceptCharset = 'UTF-8';
+    f.style.position = 'absolute';
+    f.style.left = '-9999px';
+    Object.keys(fields).forEach(function(k){
+      const inp = document.createElement('input');
+      inp.type = 'hidden'; inp.name = k; inp.value = fields[k];
+      f.appendChild(inp);
     });
-    const mail = document.createElement('a');
-    mail.className = 'btn btn-sm btn-ghost';
-    mail.href = 'mailto:' + CONTACT_EMAIL
-      + '?subject=' + encodeURIComponent('[블로그 대량배포 상담] ' + data.name)
-      + '&body=' + encodeURIComponent(buildSummary(data));
-    mail.textContent = '메일로 대신 보내기';
-    actions.appendChild(copyBtn);
-    actions.appendChild(mail);
-    msg.appendChild(actions);
-
-    const e = document.createElement('span'); e.className = 'demo';
-    e.textContent = '대체 수신: ' + CONTACT_EMAIL;
-    msg.appendChild(e);
-    msg.scrollIntoView({behavior:'smooth', block:'center'});
+    document.body.appendChild(f);
+    f.submit();
   }
 
   function validate(){
@@ -876,21 +887,39 @@ const CONTACT_EMAIL = "yeko7@naver.com";
     return true;
   }
 
+  /* ---- 전송 실패 시 대체 안내: 작성 내용 복사 + 메일로 보내기 ---- */
+  const copyFallback = document.getElementById('copy-fallback');
+  if (copyFallback){
+    copyFallback.addEventListener('click', function(){
+      const d = readForm();
+      if (!d.name && !d.phone && !d.message){
+        copyFallback.textContent = '먼저 내용을 입력해 주세요';
+        return;
+      }
+      copyText(buildSummary(d)).then(function(){
+        copyFallback.textContent = '복사됨 ✓';
+        setTimeout(function(){ copyFallback.textContent = '작성 내용 복사'; }, 2500);
+      }).catch(function(){
+        copyFallback.textContent = '복사가 안 되면 직접 선택해 주세요';
+      });
+    });
+  }
+  const mailFallback = document.getElementById('mail-fallback');
+  if (mailFallback){
+    mailFallback.addEventListener('click', function(){
+      const d = readForm();
+      mailFallback.href = 'mailto:' + CONTACT_EMAIL
+        + '?subject=' + encodeURIComponent('[블로그 대량배포 상담] ' + (d.name || '상담 신청'))
+        + '&body=' + encodeURIComponent(buildSummary(d));
+    });
+  }
+
   form.addEventListener('submit', function(ev){
     ev.preventDefault();
     if (document.getElementById('f-website').value !== ''){ return; } // 봇으로 판단: 조용히 중단
     if (!validate()) return;
 
-    const data = {
-      name: document.getElementById('f-name').value.trim(),
-      phone: document.getElementById('f-phone').value.trim(),
-      industry: document.getElementById('f-industry').value.trim(),
-      blog: document.getElementById('f-blog').value,
-      plan: document.getElementById('f-plan').value,
-      message: document.getElementById('f-message').value.trim(),
-      consent: document.getElementById('f-consent').checked ? '동의' : '미동의',
-      source: 'blog-marketing'
-    };
+    const data = readForm();
 
     /* ---- 데모 모드: FORM_ENDPOINT가 비어 있을 때만 ---- */
     if (!FORM_ENDPOINT){
@@ -904,7 +933,9 @@ const CONTACT_EMAIL = "yeko7@naver.com";
       return;
     }
 
-    /* ---- FormSubmit AJAX 전송 ---- */
+    submitBtn.disabled = true;
+    submitBtn.textContent = '보내는 중...';
+
     const payload = {
       '업체명/성함': data.name,
       '연락처': data.phone,
@@ -916,14 +947,12 @@ const CONTACT_EMAIL = "yeko7@naver.com";
       '유입 경로': data.source,
       _subject: '[블로그 대량배포 상담] ' + data.name + ' · ' + data.plan,
       _template: 'table',
-      _captcha: 'false'
+      _captcha: 'false',
+      _honey: ''
     };
 
-    submitBtn.disabled = true;
-    submitBtn.textContent = '보내는 중...';
-
     const controller = ('AbortController' in window) ? new AbortController() : null;
-    const timer = controller ? setTimeout(function(){ controller.abort(); }, 15000) : null;
+    const timer = controller ? setTimeout(function(){ controller.abort(); }, 9000) : null;
 
     fetch(FORM_ENDPOINT, {
       method: 'POST',
@@ -942,6 +971,7 @@ const CONTACT_EMAIL = "yeko7@naver.com";
       });
     })
     .then(function(){
+      if (timer) clearTimeout(timer);
       showMsg(
         'ok',
         data.name + '님, 상담 신청이 접수되었습니다.',
@@ -949,16 +979,31 @@ const CONTACT_EMAIL = "yeko7@naver.com";
         ''
       );
       form.reset();
-    })
-    .catch(function(){
-      showFallback(data);
-    })
-    .finally(function(){
-      if (timer) clearTimeout(timer);
       submitBtn.disabled = false;
       submitBtn.textContent = '상담 신청 보내기';
+    })
+    .catch(function(){
+      /* AJAX가 막혔을 때: 일반 폼 POST로 자동 전환 (같은 FormSubmit 수신처) */
+      if (timer) clearTimeout(timer);
+      submitBtn.textContent = '다른 방식으로 전송 중...';
+      showMsg('ok', '상담 신청을 전송하고 있습니다.', '잠시만 기다려 주세요. 접수가 끝나면 자동으로 돌아옵니다.', '자동으로 넘어가지 않으면 아래 "작성 내용 복사" 또는 "메일로 대신 보내기"를 이용해 주세요.');
+      postNativeFallback(data);
+      setTimeout(function(){
+        submitBtn.disabled = false;
+        submitBtn.textContent = '상담 신청 보내기';
+      }, 6000);
     });
   });
+
+  /* FormSubmit 일반 POST가 ?sent=1 로 돌아왔을 때 접수 완료 안내 */
+  try{
+    const qs = new URLSearchParams(location.search);
+    if (qs.get('sent') === '1'){
+      showMsg('ok', '상담 신청이 접수되었습니다.', '남겨주신 연락처로 담당자가 연락드립니다.', '');
+      form.reset();
+      if (history.replaceState) history.replaceState(null, '', location.pathname + '#consult');
+    }
+  }catch(e){}
 })();
 </script>
 </body>
