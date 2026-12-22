@@ -751,7 +751,7 @@ td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
 /* ============================================================
    [설정] 상담 폼 수신처 — FormSubmit (가입 불필요)
    ------------------------------------------------------------
-   · 1차: AJAX  https://formsubmit.co/ajax/yeko7@naver.com  (JSON fetch)
+   · 1차: AJAX  https://formsubmit.co/ajax/yeko7@naver.com  (JSON fetch · 4초 대기)
    · 2차: 위 전송이 막히면(브라우저 보안정책·일시 오류 등) 자동으로
           일반 폼 POST  https://formsubmit.co/yeko7@naver.com  으로 전송하고
           ?sent=1 로 돌아와 접수 완료 안내를 보여 줍니다.
@@ -845,7 +845,8 @@ const CONTACT_EMAIL = "yeko7@naver.com";
       _template: 'table',
       _captcha: 'false',
       _honey: '',
-      _next: location.origin + location.pathname + '?sent=1#consult'
+      _url: location.origin + location.pathname,
+      _next: location.origin + location.pathname + '?sent=1'
     };
     const f = document.createElement('form');
     f.method = 'POST';
@@ -948,11 +949,12 @@ const CONTACT_EMAIL = "yeko7@naver.com";
       _subject: '[블로그 대량배포 상담] ' + data.name + ' · ' + data.plan,
       _template: 'table',
       _captcha: 'false',
-      _honey: ''
+      _honey: '',
+      _url: location.origin + location.pathname
     };
 
     const controller = ('AbortController' in window) ? new AbortController() : null;
-    const timer = controller ? setTimeout(function(){ controller.abort(); }, 9000) : null;
+    const timer = controller ? setTimeout(function(){ controller.abort(); }, 4000) : null;
 
     fetch(FORM_ENDPOINT, {
       method: 'POST',
